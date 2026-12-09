@@ -2,7 +2,6 @@
 """Generate static, crawlable DE/ES/EN product guide pages."""
 from pathlib import Path
 from html import escape
-from urllib.parse import quote
 import json
 
 ROOT = Path(__file__).parent
@@ -13,7 +12,6 @@ ATTRIBUTION_DE = {
   "swabs":"?maas=maas_adg_F54DD3AFD3762CFFF51D38DE4ECB2724_afap_abs&ref_=aa_maas&tag=maas",
   "clips1":"?maas=maas_adg_70AAAC75B6FB88E9C982FB2C4848DC1E_afap_abs&ref_=aa_maas&tag=maas",
   "clips2":"?maas=maas_adg_6B690D3738FF3BD9DD517B07BAD7CB31_afap_abs&ref_=aa_maas&tag=maas",
-  "trolley":"?maas=maas_adg_439851B40722F1B5A72B84D892FB39BC_afap_abs&ref_=aa_maas&tag=maas",
 }
 ATTRIBUTION_ES = {
   "mini":"?maas=maas_adg_C79490EB0344640BF6976C7A727E3E97_afap_abs&ref_=aa_maas&tag=maas",
@@ -21,7 +19,6 @@ ATTRIBUTION_ES = {
   "swabs":"?maas=maas_adg_344285AF5F422F4DD15104F90B2958B9_afap_abs&ref_=aa_maas&tag=maas",
   "clips1":"?maas=maas_adg_B5250B694F0E59126FB1C3BA19B39602_afap_abs&ref_=aa_maas&tag=maas",
   "clips2":"?maas=maas_adg_D4A58E9F22D57C19B77C875FF153E1DF_afap_abs&ref_=aa_maas&tag=maas",
-  "trolley":"?maas=maas_adg_45A403A7826DB517DED5B9DEA6BBE6FC_afap_abs&ref_=aa_maas&tag=maas",
 }
 ATTRIBUTION = {"de": ATTRIBUTION_DE, "es": ATTRIBUTION_ES, "en": ATTRIBUTION_DE}
 ROUTES = {
@@ -30,7 +27,6 @@ ROUTES = {
   "swabs":{"de":"bambus-wattestaebchen","es":"bastoncillos-bambu","en":"bamboo-cotton-swabs"},
   "clips1":{"de":"haarklammer-set-1","es":"set-pinzas-pelo-1","en":"claw-clip-set-1"},
   "clips2":{"de":"haarklammer-set-2","es":"set-pinzas-pelo-2","en":"claw-clip-set-2"},
-  "trolley":{"de":"friseurwagen","es":"carrito-peluqueria","en":"salon-trolley"},
 }
 COMMON = {
  "de":{"back":"Alle Produkte","kicker":"Produktguide","buy":"Auf Amazon ansehen","price":"Aktueller Preis, Lieferzeit und Rückgabebedingungen werden auf Amazon angezeigt.","details":"Auf einen Blick","reviews":"Stimmen von Amazon-Kunden","review_note":"Ausgewählte verifizierte Käufe auf Amazon; geprüft am 03.09.2026. Aussagen geben die persönliche Erfahrung der jeweiligen Person wieder.","faq":"Häufige Fragen","trust":"Original von Extendio","trust1h":"EU-weit geschütztes Design","trust1p":"Das Katzenohren-Design der Bürsten ist als EU-Geschmacksmuster Nr. 015112996-0001/-0002 eingetragen.","trust2h":"Aus Alicante","trust2p":"Extendio ist die Marke von Juri Vaal aus Alicante. Kontakt auf Deutsch und Spanisch.","trust3h":"Flexibel bestellen","trust3p":"Einzelbestellungen sind über Amazon möglich. Für direkte Anfragen und größere Mengen steht Extendio persönlich zur Verfügung.","finalh":"Passt dieses Produkt zu Ihnen?","finalp":"Details und aktuelle Verfügbarkeit direkt auf Amazon prüfen.","home":"Startseite","legal":"Impressum","privacy":"Datenschutz","cookies":"Cookies","settings":"Cookie-Einstellungen","verified":"Verifizierter Kauf · Amazon.de"},
@@ -73,34 +69,18 @@ DATA = {
   "es":{"title":"Set de pinzas Extendio 2 · Menta y beige","meta":"Cuatro pinzas Extendio en dos tamaños y tonos pastel fríos. Acabado mate y muelle firme para cabello fino, grueso o rizado.","lead":"El mismo formato práctico en tonos más fríos: cuatro pinzas para recogidos, secciones y peinados rápidos.","pills":["4 pinzas","2 tamaños","Acabado mate","Muelle firme"],"features":[("Dos tamaños","Las grandes recogen más cabello y las pequeñas fijan secciones."),("Sujeción segura","Los dientes anchos, el muelle firme y el acabado mate favorecen un agarre estable."),("Pasteles fríos","Menta, lavanda y beige para una combinación discreta y moderna.")],"reviews":[],"faq":[("¿Para qué tipos de cabello?","Para cabello fino, grueso o rizado; los dos tamaños cubren distintas cantidades de cabello."),("¿Cuántas pinzas incluye?","Cuatro pinzas en dos tamaños."),("¿De qué material están hechas?","De polipropileno con fibra vegetal o de paja de trigo."),("¿Puedo elegir entre Set 1 y Set 2?","Sí. Amazon muestra ambos colores como variantes.")],"facth":"Variante identificada","factp":"Amazon identifica el Set 2 con el ASIN B0GQ46QVKM y lo vincula con el Set 1 como variante."},
   "en":{"title":"Extendio Claw Clip Set 2 · Mint & Beige","meta":"Four Extendio claw clips in two sizes and cool pastel shades. Matte finish and firm spring for fine, thick or curly hair.","lead":"The same practical format in a cooler palette: four claw clips for updos, sections and quick everyday styles.","pills":["4 clips","2 sizes","Matte finish","Firm spring"],"features":[("Two sizes","Large clips gather more hair, while smaller clips secure sections."),("Secure hold","Wide teeth, a firm spring and matte finish support a stable fit."),("Cool pastels","Mint, lavender and beige create a restrained, modern palette.")],"reviews":[],"faq":[("Which hair types are they for?","Fine, thick or curly hair; the two sizes suit different amounts of hair."),("How many clips are included?","Four clips in two sizes."),("What are they made from?","Polypropylene with plant or wheat-straw fibre."),("Can I choose Set 1 or Set 2?","Yes. Amazon displays both colour sets as variants.")],"facth":"Variant clearly identified","factp":"Amazon lists Set 2 under ASIN B0GQ46QVKM and links Set 1 as a selectable variant."},
  },
- "trolley":{
-  "asin":"B0DKJW844F","sku":"EXT0195","video":"/assets/salon-trolley-cinematic.mp4","poster":"/assets/salon-trolley-cinematic-poster.jpg",
-  "de":{"title":"Extendio Salon Trolley","meta":"Höhenverstellbarer Extendio Friseurwagen mit Ablage, zwei herausnehmbaren Schalen, Werkzeugöffnungen und Rollen für den Salonalltag.","lead":"Arbeitsmaterial genau dort, wo es gebraucht wird: ein höhenverstellbarer Wagen für Extensions, Farbe und Styling direkt am Stuhl.","pills":["Höhenverstellbar","2 herausnehmbare Schalen","Werkzeugöffnungen","Rollen"],"features":[("Arbeitsfläche am Stuhl","Ablagefläche für Werkzeuge und Material während Extensions-, Farb- oder Stylingarbeiten."),("Flexibel organisiert","Zwei herausnehmbare Schalen und integrierte Öffnungen halten häufig genutzte Werkzeuge griffbereit."),("Für den Salonalltag","Die Rollen erleichtern den Wechsel zwischen Arbeitsplätzen; die Höhe lässt sich an die jeweilige Situation anpassen.")],"reviews":[],"faq":[("Wofür eignet sich der Wagen?","Für Extensions-, Farb- und Stylingarbeiten sowie als mobile Ablage im Salon."),("Sind Schalen enthalten?","Ja. Zum Lieferumfang gehören zwei herausnehmbare Schalen."),("Ist der Wagen höhenverstellbar?","Ja. Die Arbeitshöhe kann angepasst werden."),("Gibt es Konditionen für mehrere Wagen?","Für größere Mengen erstellen wir ein separates Angebot. Nutzen Sie den Großhandelskontakt auf der Startseite.")],"facth":"Für professionelle Abläufe","factp":"Ausstattung und Einsatzbereiche sind konkret beschrieben; für mehrere Wagen bieten wir auf Anfrage gesonderte Konditionen."},
-  "es":{"title":"Carrito de Peluquería Extendio","meta":"Carrito de peluquería Extendio regulable en altura, con bandeja, dos recipientes extraíbles, soportes para herramientas y ruedas.","lead":"Material de trabajo justo donde se necesita: carrito regulable en altura para extensiones, color y peinado junto al sillón.","pills":["Altura regulable","2 recipientes extraíbles","Soportes para herramientas","Ruedas"],"features":[("Superficie junto al sillón","Bandeja para herramientas y material durante trabajos de extensiones, color o peinado."),("Organización flexible","Dos recipientes extraíbles y aberturas integradas mantienen a mano las herramientas frecuentes."),("Para el trabajo diario","Las ruedas facilitan el cambio entre puestos y la altura se adapta a cada tarea.")],"reviews":[],"faq":[("¿Para qué trabajos sirve?","Para extensiones, color, peinado y como superficie móvil en el salón."),("¿Incluye recipientes?","Sí. Incluye dos recipientes extraíbles."),("¿Es regulable en altura?","Sí. La altura de trabajo puede ajustarse."),("¿Hay condiciones para varias unidades?","Para cantidades mayores preparamos una oferta aparte. Utiliza el contacto mayorista de la página principal.")],"facth":"Pensado para el trabajo profesional","factp":"El equipamiento y los usos están descritos de forma concreta; ofrecemos condiciones aparte para varias unidades."},
-  "en":{"title":"Extendio Salon Trolley","meta":"Height-adjustable Extendio salon trolley with worktop, two removable bowls, tool openings and castors for professional salon routines.","lead":"Keep working materials where they are needed: a height-adjustable trolley for extensions, colour and styling beside the chair.","pills":["Height adjustable","2 removable bowls","Tool openings","Castors"],"features":[("Worktop by the chair","Space for tools and materials during extension, colour or styling services."),("Flexible organisation","Two removable bowls and integrated openings keep frequently used tools within reach."),("For daily salon work","Castors help move between stations, while the working height adjusts to the task.")],"reviews":[],"faq":[("What is the trolley designed for?","Extension, colour and styling work, and as a mobile salon work surface."),("Are bowls included?","Yes. Two removable bowls are included."),("Is it height adjustable?","Yes. The working height can be adjusted."),("Are volume terms available?","For larger quantities, we prepare a separate quotation. Use the wholesale contact on the home page.")],"facth":"Built for professional routines","factp":"Equipment and use cases are described in concrete terms; separate volume terms are available on request."},
- }
 }
 
 def page(product, lang):
     c, d = dict(COMMON[lang]), dict(DATA[product][lang])
     enquiry_product = 'swabs-pack' if product == 'swabs' else product
     enquiry_url = f'/{lang}/?product={enquiry_product}&quantity=1#order-enquiry'
-    buy_attr = 'data-stock-status' if product == 'trolley' else f'data-buy="{product}"'
     route = ROUTES[product][lang]
     url = f"https://extendio.es/{lang}/{route}/"
     amazon_base = f"https://www.{MARKET[lang]}/dp/{DATA[product]['asin']}"
     amazon = amazon_base + ATTRIBUTION.get(lang, {}).get(product, "")
-    if product == "trolley":
-        status = {
-          "de": "65 € inkl. MwSt. für einen neuen Extendio Friseurwagen. Abholung nach Vereinbarung; Versand nach Bestätigung von Verpackung und Kosten. Verfügbarkeit und Übergabetermin bestätigen wir vor der Zahlung.",
-          "es": "65 € IVA incluido por un carrito Extendio nuevo. Recogida por acuerdo o envío tras confirmar embalaje y coste. Confirmamos disponibilidad y fecha de entrega antes del pago.",
-          "en": "€65 including VAT for one new Extendio salon trolley. Collection by arrangement or shipping after packaging and cost are confirmed. We confirm availability and handover date before payment."
-        }[lang]
-        amazon = f"/{lang}/#stock-status"
-        c.update(buy={"de":"Status ansehen", "es":"Ver estado", "en":"View status"}[lang], price=status, finalp=status, trust3p=status, market_scope={"de":"Nur Spanien.","es":"Solo España.","en":"Spain only."}[lang])
-        d.update(lead=status, faq=[({"de":"Wie kaufe ich einen neuen Wagen?","es":"¿Cómo compro un carrito nuevo?","en":"How do I buy a new trolley?"}[lang],status)], factp=status)
     primary_url = amazon
-    primary_attr = f" {buy_attr}"
+    primary_attr = f' data-buy="{product}"'
     primary_target = ' target="_blank" rel="noopener"'
     direct_link = f'<a class="back" href="{escape(enquiry_url, quote=True)}">{c["direct"]} →</a>'
     if lang == "es" and product in ("clips1", "clips2"):
@@ -109,39 +89,6 @@ def page(product, lang):
         direct_link += (
             '<p class="note"><a class="back" href="/de/?product=swabs-de&amp;quantity=1#order-enquiry">'
             'Großhandel: vollen Karton mit 420 Packungen à 200 Stück anfragen</a></p>'
-        )
-    wallapop_offers = ""
-    if product == "trolley" and lang == "es":
-        d["pills"] = ["Altura regulable de 70 a 104 cm", "Bandeja de 44,6 × 37,6 cm", *d["pills"][1:]]
-        d["faq"].append((
-            "¿Puedo apoyar la plancha caliente en el carrito?",
-            "Sí, sobre la bandeja metálica. Los recipientes laterales son de plástico: evita apoyar la plancha caliente sobre ellos."
-        ))
-        c["buy"] = "Consultar carrito nuevo · 65 €"
-        primary_url = escape(enquiry_url, quote=True)
-        primary_attr = primary_target = ""
-        direct_link = ""
-        pickup_message = (
-            "Hola, me interesa el carrito de devolución sin uso de 50 €. "
-            "¿Sigue disponible para recoger en Alicante? "
-            "¿Podéis confirmarme qué accesorios incluye?"
-        )
-        pickup_whatsapp = "https://wa.me/34634223898?text=" + quote(pickup_message)
-        pickup_subject = quote("Recogida del carrito de devolución de 50 €")
-        pickup_email = f"mailto:extendio.es@gmail.com?subject={pickup_subject}&body={quote(pickup_message)}"
-        wallapop_offers = (
-            '<p class="note"><strong>Devolución sin uso · 50 €.</strong> '
-            'Desmontado, en su caja. Recogida en Alicante con cita previa. '
-            '<a href="https://es.wallapop.com/item/carrito-peluqueria-extendio-devolucion-sin-uso-1319647753" '
-            'target="_blank" rel="noopener">Ver la devolución en Wallapop</a><br>'
-            f'<a href="{escape(pickup_whatsapp, quote=True)}" target="_blank" rel="noopener">'
-            'Consultar recogida por WhatsApp</a> · '
-            f'<a href="{pickup_email}">Consultar recogida por correo</a></p>'
-            '<p class="note"><strong>Usado en buen estado · 30 €.</strong> '
-            'Recogida en Alicante con cita previa o envío por Wallapop. '
-            'La plataforma muestra el total antes de pagar. '
-            '<a href="https://es.wallapop.com/item/carrito-peluqueria-extendio-usado-buen-estado-1319648802" '
-            'target="_blank" rel="noopener">Ver el carrito usado en Wallapop</a></p>'
         )
     alts = "\n".join(f'<link rel="alternate" hreflang="{l}" href="https://extendio.es/{l}/{ROUTES[product][l]}/">' for l in ("de","es","en"))
     alts += f'\n<link rel="alternate" hreflang="x-default" href="https://extendio.es/en/{ROUTES[product]["en"]}/">'
@@ -160,7 +107,7 @@ def page(product, lang):
     schema = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":d["title"],"description":d["meta"],"image":"https://extendio.es"+(DATA[product].get("poster") or DATA[product]["image"]),"url":url,"isPartOf":{"@type":"WebSite","name":"Extendio","url":"https://extendio.es/"},"about":{"@type":"Thing","name":d["title"],"sameAs":amazon_base}},{"@type":"FAQPage","mainEntity":faq_schema}]}
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(d["title"])} | Extendio</title><meta name="description" content="{escape(d["meta"])}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}">{alts}<meta property="og:type" content="product"><meta property="og:title" content="{escape(d["title"])}"><meta property="og:description" content="{escape(d["meta"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://extendio.es{DATA[product].get("poster") or DATA[product]["image"]}"><link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/product-guide.css"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/consent.js?v=20260903" defer></script></head><body>
 <header class="top"><div class="wrap"><a href="/{lang}/"><img class="logo" src="/assets/logo.png" alt="Extendio"></a><a class="back" href="/{lang}/#produkte">← {c["back"]}</a><nav class="langs" aria-label="Language">{langlinks}</nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="/{lang}/">{c["home"]}</a> / {escape(d["title"])}</div><section class="hero"><div class="media">{media}</div><div><p class="kicker">{c["kicker"]}</p><h1>{escape(d["title"])}</h1><p class="lead">{escape(d["lead"])}</p><div class="facts">{pills}</div><div class="actions"><a class="btn"{primary_attr} data-cta-position="product_guide_top" href="{primary_url}"{primary_target}>{c["buy"]}</a><a class="btn secondary" href="#details">{c["details"]}</a></div><p class="note">{c["price"]} <strong>{c["market_scope"]}</strong></p>{direct_link}{wallapop_offers}</div></section></div>
+<main><div class="wrap"><div class="crumb"><a href="/{lang}/">{c["home"]}</a> / {escape(d["title"])}</div><section class="hero"><div class="media">{media}</div><div><p class="kicker">{c["kicker"]}</p><h1>{escape(d["title"])}</h1><p class="lead">{escape(d["lead"])}</p><div class="facts">{pills}</div><div class="actions"><a class="btn"{primary_attr} data-cta-position="product_guide_top" href="{primary_url}"{primary_target}>{c["buy"]}</a><a class="btn secondary" href="#details">{c["details"]}</a></div><p class="note">{c["price"]} <strong>{c["market_scope"]}</strong></p>{direct_link}</div></section></div>
 <section class="section white" id="details"><div class="wrap"><h2>{c["details"]}</h2><div class="grid">{features}</div></div></section>
 {reviews}
 <section class="section"><div class="wrap"><h2>{c["faq"]}</h2>{faqs}</div></section>
@@ -169,9 +116,70 @@ def page(product, lang):
 <footer><div class="wrap foot"><div><img src="/assets/logo.png" alt="Extendio"><p>Extendio · Alicante</p></div><div><p><a href="/{lang}/">{c["home"]}</a><br><a href="/{lang}/#grosshandel">B2B / Wholesale</a></p></div><div class="legal"><a href="/legal.html">{c["legal"]}</a><a href="/privacy.html">{c["privacy"]}</a><a href="/cookies.html">{c["cookies"]}</a><a href="#" data-cookie-settings>{c["settings"]}</a></div></div></footer>
 <script>document.addEventListener('click',function(e){{const a=e.target.closest('[data-buy]');if(a&&window.trackExtendioEvent)window.trackExtendioEvent('amazon_click',{{product_id:a.dataset.buy,marketplace:new URL(a.href).hostname,language:'{lang}',cta_position:a.dataset.ctaPosition,link_url:a.href}})}});if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{{v.removeAttribute('autoplay');v.pause()}});</script></body></html>"""
 
+# Existing links should explain the change without opening a trolley enquiry.
+RETIRED_TROLLEY = {
+    "de": ("friseurwagen", "Extendio Friseurwagen", "Der Friseurwagen ist über Extendio nicht mehr erhältlich."),
+    "es": ("carrito-peluqueria", "Carrito de peluquería Extendio", "El carrito de peluquería ya no está disponible en Extendio."),
+    "en": ("salon-trolley", "Extendio salon trolley", "The salon trolley is no longer available from Extendio."),
+}
+
+def unavailable_trolley(lang, title, status):
+    copy = COMMON[lang]
+    links = []
+    for locale, (route, _, _) in RETIRED_TROLLEY.items():
+        current = ' aria-current="page"' if locale == lang else ""
+        links.append(f'<a href="/{locale}/{route}/"{current}>{locale.upper()}</a>')
+    language_links = "".join(links)
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(title)} | Extendio</title>
+<meta name="description" content="{escape(status)}">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon-32.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<link rel="stylesheet" href="/assets/product-guide.css">
+<script src="/assets/consent.js?v=20260903" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="/{lang}/"><img class="logo" src="/assets/logo.png" alt="Extendio"></a>
+    <nav class="langs" aria-label="Language">{language_links}</nav>
+  </div>
+</header>
+<main>
+  <section class="final">
+    <h1>{escape(title)}</h1>
+    <p>{escape(status)}</p>
+    <a class="btn" href="/{lang}/#produkte">{copy["back"]}</a>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div><img src="/assets/logo.png" alt="Extendio"><p>Extendio · Alicante</p></div>
+    <div class="legal">
+      <a href="/legal.html">{copy["legal"]}</a>
+      <a href="/privacy.html">{copy["privacy"]}</a>
+      <a href="/cookies.html">{copy["cookies"]}</a>
+      <a href="#" data-cookie-settings>{copy["settings"]}</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
 for product in DATA:
   for lang in ("de","es","en"):
     out = ROOT / lang / ROUTES[product][lang] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(product, lang), encoding="utf-8")
 print(f"Generated {len(DATA) * 3} product guide pages.")
+
+for lang, (route, title, status) in RETIRED_TROLLEY.items():
+    out = ROOT / lang / route / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(unavailable_trolley(lang, title, status), encoding="utf-8")

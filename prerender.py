@@ -93,9 +93,9 @@ titles = {
     'en': 'Extendio — Hair accessories from Alicante'
 }
 descriptions = {
-    'de': 'Extendio: Entwirrbürsten, Bambus-Wattestäbchen, Haarklammern und Salon-Zubehör aus Alicante. Über Amazon oder direkt bei Extendio erhältlich.',
-    'es': 'Extendio: cepillos desenredantes, bastoncillos de bambú, pinzas para el pelo y equipamiento para salones desde Alicante. Disponibles en Amazon o directamente en Extendio.',
-    'en': 'Extendio: detangling brushes, bamboo cotton swabs, claw clips and salon equipment from Alicante. Available through Amazon or directly from Extendio.'
+    'de': 'Extendio: Entwirrbürsten, Bambus-Wattestäbchen und Haarklammern aus Alicante. Über Amazon oder direkt bei Extendio erhältlich.',
+    'es': 'Extendio: cepillos desenredantes, bastoncillos de bambú y pinzas para el pelo desde Alicante. Disponibles en Amazon o directamente en Extendio.',
+    'en': 'Extendio: detangling brushes, bamboo cotton swabs and claw clips from Alicante. Available through Amazon or directly from Extendio.'
 }
 og_locales = {'de': 'de_DE', 'es': 'es_ES', 'en': 'en_GB'}
 markets = {'de': 'www.amazon.de', 'es': 'www.amazon.es', 'en': 'www.amazon.de'}
@@ -105,7 +105,6 @@ guide_routes = {
     'swabs': {'de':'/de/bambus-wattestaebchen/','es':'/es/bastoncillos-bambu/','en':'/en/bamboo-cotton-swabs/'},
     'clips1': {'de':'/de/haarklammer-set-1/','es':'/es/set-pinzas-pelo-1/','en':'/en/claw-clip-set-1/'},
     'clips2': {'de':'/de/haarklammer-set-2/','es':'/es/set-pinzas-pelo-2/','en':'/en/claw-clip-set-2/'},
-    'trolley': {'de':'/de/friseurwagen/','es':'/es/carrito-peluqueria/','en':'/en/salon-trolley/'}
 }
 product_keys = [
     ('p_mini_name', 'p_mini_desc', 'miniNegro'),
@@ -113,9 +112,8 @@ product_keys = [
     ('p_swab_name', 'p_swab_desc', 'swabs'),
     ('p_clips1_name', 'p_clips1_desc', 'clipsSet1'),
     ('p_clips2_name', 'p_clips2_desc', 'clipsSet2'),
-    ('p_trolley_name', 'p_trolley_desc', 'trolley')
 ]
-product_guides = ['mini', 'large', 'swabs', 'clips1', 'clips2', 'trolley']
+product_guides = ['mini', 'large', 'swabs', 'clips1', 'clips2']
 
 def render_language(lang):
     out = src
@@ -184,14 +182,6 @@ def render_language(lang):
             'target="_blank" rel="noopener">Anzeige auf Kleinanzeigen ansehen</a>'
         )
         out = out[:end_of_offer] + kleinanzeigen_link + out[end_of_offer:]
-    if lang == 'es':
-        trolley_card = out.index('data-i18n="local_trolley"')
-        end_of_card = out.index('</div></article>', trolley_card)
-        trolley_options = (
-            '<a class="guide-link" href="/es/carrito-peluqueria/">'
-            'Ver también el carrito de devolución y el usado</a>'
-        )
-        out = out[:end_of_card] + trolley_options + out[end_of_card:]
     if lang == 'es' and es_trade:
         out = out.replace('<form id="order-enquiry"', es_trade + '\n      <form id="order-enquiry"', 1)
     target = pathlib.Path(__file__).parent / lang / 'index.html'

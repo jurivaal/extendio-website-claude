@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
 <title>Extendio — Hair accessories from Alicante</title>
-<meta name="description" content="Extendio: detangling brushes, bamboo cotton swabs, claw clips and salon equipment from Alicante. Available through Amazon or directly from Extendio.">
+<meta name="description" content="Extendio: detangling brushes, bamboo cotton swabs and claw clips from Alicante. Available through Amazon or directly from Extendio.">
 <link rel="canonical" href="https://extendio.es/en/">
 <link rel="alternate" hreflang="x-default" href="https://extendio.es/">
 <link rel="alternate" hreflang="de" href="https://extendio.es/de/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Extendio">
 <meta property="og:title" content="Extendio — Hair accessories from Alicante">
-<meta property="og:description" content="Extendio: detangling brushes, bamboo cotton swabs, claw clips and salon equipment from Alicante. Available through Amazon or directly from Extendio.">
+<meta property="og:description" content="Extendio: detangling brushes, bamboo cotton swabs and claw clips from Alicante. Available through Amazon or directly from Extendio.">
 <meta property="og:url" content="https://extendio.es/en/">
 <meta property="og:image" content="https://extendio.es/assets/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -116,12 +116,6 @@
           "position": 5,
           "name": "Claw Clip Set 2 · Mint & Beige",
           "url": "https://extendio.es/en/claw-clip-set-2/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 6,
-          "name": "Salon Trolley",
-          "url": "https://extendio.es/en/salon-trolley/"
         }
       ]
     }
@@ -255,13 +249,12 @@
 
   /* ---------- B2B: Salon-Atmosphäre als Video-Hintergrund ---------- */
   .b2b{position:relative;isolation:isolate;overflow:hidden;color:var(--text-on-dark);
-       background:url(assets/salon-trolley-cinematic-poster.jpg) center/cover no-repeat,var(--ink);
+       background:url(assets/brush-l-real-use-poster.jpg?v=2) center/cover no-repeat,var(--ink);
        padding-top:110px;padding-bottom:110px}
   .b2b::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(14,0,14,.9) 0%,rgba(14,0,14,.66) 48%,rgba(14,0,14,.25) 100%)}
   .b2b-media{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
   .b2b .kicker{color:var(--copper-light)}
   .b2b p{opacity:.9;font-weight:300;margin-bottom:30px;max-width:54ch}
-  .badge-salon{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(201,138,94,.5);color:var(--copper);border-radius:99px;padding:3px 12px;font-size:.75rem;font-weight:500;letter-spacing:.05em;margin-bottom:10px;width:fit-content}
 
   /* ---------- Wholesale / B2B-Modul ---------- */
   .wholesale{margin-top:64px;border:1px solid rgba(201,138,94,.4);border-radius:var(--radius);padding:36px 34px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center;background:rgba(255,255,255,.04)}
@@ -338,7 +331,7 @@
     <div>
       <p class="kicker" data-i18n="hero_kicker">Hair accessories · Alicante</p>
       <h1 data-i18n-html="hero_h1">Beautiful hair starts with the <em>right tools</em>.</h1>
-      <p data-i18n="hero_sub">Mini and L brushes, claw clips, bamboo cotton swabs and salon trolleys. Find your product or contact us for a direct order.</p>
+      <p data-i18n="hero_sub">Mini and L brushes, claw clips and bamboo cotton swabs. Find your product or contact us for a direct order.</p>
       <a class="btn" href="/en/#produkte">
         <span data-i18n="cta_view">Explore products</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg>
@@ -467,28 +460,12 @@
         </div>
       </div>
 
-      <!-- Salon Trolley (B2B) -->
-      <div class="card" data-reveal style="--rd:400ms">
-        <div class="card-img"><video class="product-media lazy-video" muted loop playsinline preload="none"
-           poster="assets/trolley-poster.jpg" aria-label="Extendio Salon Trolley in use">
-        <source data-src="assets/trolley-loop.mp4" type="video/mp4">
-      </video></div>
-        <div class="card-body">
-          <span class="badge-salon" data-i18n="badge_salon">For professionals &amp; salons</span>
-          <h3 data-i18n="p_trolley_name">Salon Trolley</h3>
-          <p data-i18n="p_trolley_desc">Height-adjustable workstation with a tray, two removable bowls, tool holders and smooth-running castors — for extensions, colour and styling at the chair.</p>
-          <div class="price-row"><span class="price-note" data-i18n="trolley_status">New · €65 including VAT per unit · Spain</span></div>
-          <a class="btn" href="/en/#stock-status"><span data-i18n="cta_status">View status</span></a>
-          <a class="guide-link" data-guide="trolley" href="/en/salon-trolley/" data-i18n="cta_details">Details &amp; customer experiences</a>
-        </div>
-      </div>
     </div>
     <p class="grid-note" data-i18n="price_disclaimer">Prices vary by Amazon marketplace and change with promotions — the price shown on the Amazon product page always applies.</p>
   </div>
 </section>
 
-<section class="local-offers" id="stock-status"><div class="wrap"><p class="kicker">ES / DE</p><h2 data-i18n="direct_h">Direct from Extendio</h2><p class="section-lead" data-i18n="direct_p">New salon trolleys and full cartons of 240 cotton-swab packs from our Spanish stock. Collection by arrangement or shipping after packaging and cost are confirmed. Availability and handover date are confirmed before payment.</p><div class="local-grid">
-<article class="local-card"><img src="assets/trolley.jpg" alt="Extendio trolley" loading="lazy"><div><h3 data-i18n="local_trolley">New salon trolley · €65 including VAT</h3><p data-i18n="local_trolley_desc">€65 including VAT for one new Extendio salon trolley. Collection by arrangement or shipping after packaging and cost are confirmed. We confirm availability and handover date before payment.</p><a class="guide-link" href="https://es.wallapop.com/item/carrito-peluqueria-profesional-extendio-nuevo-1298034405" target="_blank" rel="noopener" data-i18n="local_cta">View listing and availability</a></div></article>
+<section class="local-offers" id="stock-status"><div class="wrap"><p class="kicker">ES / DE</p><h2 data-i18n="direct_h">Direct from Extendio</h2><p class="section-lead" data-i18n="direct_p">Full cartons of 240 cotton-swab packs from our Spanish stock. Collection by arrangement or shipping after packaging and cost are confirmed. Availability and handover date are confirmed before payment.</p><div class="local-grid">
 <article class="local-card"><img src="assets/wattestaebchen.jpg" alt="Extendio cotton swab box" loading="lazy"><div><h3 data-i18n="local_swabs">240 cotton swab boxes × 200 pieces</h3><p data-i18n="local_swabs_desc">€100 including VAT per full carton of 240 packs of 200 cotton swabs. Spanish stock: three full cartons. Collection by arrangement or shipping after packaging and cost are confirmed. Quantity and handover date are confirmed before payment.</p><a class="guide-link" href="https://es.wallapop.com/item/caja-b2b-240200-bastoncillos-de-bambu-1298042053" target="_blank" rel="noopener" data-i18n="local_cta">View listing and availability</a></div></article>
 </div><img src="assets/carton-de-420-open-20261118-1280.jpg" srcset="assets/carton-de-420-open-20261118-640.jpg 640w, assets/carton-de-420-open-20261118-1280.jpg 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 640px" width="1280" height="960" alt="Open transport carton with EXTENDIO packs of 200 swabs" data-i18n-alt="alt_swabs_de_carton" loading="lazy" decoding="async" style="display:block;width:min(100%,640px);height:auto;margin:28px 0 18px;border-radius:12px"><h3 data-i18n="swabs_de_heading">Germany: carton of 420 packs × 200 pieces</h3><p data-i18n="local_swabs_de">€219 including 19% German VAT per full carton of 420 packs of 200 cotton swabs. Collection by arrangement in Hamburg (22415). Shipping within Germany only, charged separately by parcel weight and postcode. We confirm available quantity, packaging, shipping cost and handover date before payment.</p><a class="guide-link" href="/en/#order-enquiry" data-order-preset="swabs-de" data-i18n="swabs_de_cta">Enquire about a 420-pack carton for €219</a></div></section>
 <section class="facts">
@@ -523,13 +500,13 @@
 
 <section class="b2b" id="salons">
   <video class="b2b-media" autoplay muted loop playsinline preload="metadata"
-         poster="assets/salon-trolley-cinematic-poster.jpg" aria-hidden="true" tabindex="-1">
-    <source src="assets/salon-trolley-cinematic.mp4" type="video/mp4">
+         poster="assets/brush-l-real-use-poster.jpg?v=2" aria-hidden="true" tabindex="-1">
+    <source src="assets/brush-l-real-use.m4v?v=2" type="video/mp4">
   </video>
   <div class="wrap">
     <p class="kicker" data-reveal data-i18n="b2b_kicker">For professionals &amp; salons</p>
     <h2 data-reveal style="--rd:60ms" data-i18n="b2b_h2">Extendio in the salon</h2>
-    <p data-reveal style="--rd:120ms" data-i18n="b2b_desc">From the detangling brush at the backwash to claw clips during colour work and the trolley at the chair: our products are also designed for professional salon routines. Larger quantities can be requested directly from us.</p>
+    <p data-reveal style="--rd:120ms" data-i18n="b2b_desc">Our salon range includes detangling brushes for use at the backwash and claw clips for sectioning hair during colour work. Larger quantities can be requested directly from us.</p>
     <a class="btn" data-reveal style="--rd:180ms" href="/en/#grosshandel">
       <span data-i18n="cta_b2b">Ask about wholesale terms</span>
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
@@ -550,7 +527,7 @@
       <p style="grid-column:1/-1"><a class="btn-ghost" href="/assets/extendio-brush-trade-es-de.pdf" target="_blank" rel="noopener" data-i18n="brush_pdf">Trade offer PDF (Spanish/German)</a></p>
       <form id="order-enquiry" class="order-form">
 <label><span data-i18n="order_country">Delivery country</span><select id="order-country" name="country"><option value="ES" data-i18n="country_es">Spain</option><option value="DE" data-i18n="country_de">Germany</option></select></label>
-<label><span data-i18n="order_product">Product</span><select id="order-product" name="product"><option value="trolley" data-i18n="p_trolley_name">Salon Trolley</option><option value="mini" data-i18n="p_mini_name">Mini Detangling Brush</option><option value="large" data-i18n="p_l_name">Detangling Brush L</option><option value="swabs-pack" data-i18n="p_swabs_pack">Cotton swabs — pack of 6 boxes × 200 pieces</option><option value="swabs" data-i18n="p_swabs_bulk">Spanish stock — full cartons of 240 packs × 200</option><option value="swabs-de" data-i18n="p_swabs_de">German stock — full cartons of 420 packs × 200</option><option value="clips1" data-i18n="p_clips1_name">Claw Clip Set 1 · Coral &amp; Purple</option><option value="clips2" data-i18n="p_clips2_name">Claw Clip Set 2 · Mint &amp; Beige</option><option value="clips-bulk" data-i18n="p_clips_bulk">Individual claw clips — assortment to confirm</option></select></label><label><span data-i18n="order_quantity">Quantity</span><input id="order-quantity" name="quantity" type="number" min="1" max="99999" step="1" value="1" required aria-describedby="order-unit"></label><label id="order-carton-receipt" hidden><span data-i18n="order_carton_receipt">Collection or shipping</span><select name="cartonReceipt" disabled><option value="" data-i18n="order_carton_undecided">Undecided</option><option value="pickup" data-i18n="order_carton_pickup">Collection in Hamburg (22415)</option><option value="shipping" data-i18n="order_carton_shipping">Shipping within Germany</option></select></label><label id="order-postcode-field"><span data-i18n="order_postcode">Postcode (optional)</span><input id="order-postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}"></label><p id="order-unit">einzelne Produkte</p><p class="order-disclaimer" data-i18n="order_note">This prepares an enquiry; it does not place an order or take payment. You can review the message before sending.</p></form>
+<label><span data-i18n="order_product">Product</span><select id="order-product" name="product"><option value="mini" data-i18n="p_mini_name">Mini Detangling Brush</option><option value="large" data-i18n="p_l_name">Detangling Brush L</option><option value="swabs-pack" data-i18n="p_swabs_pack">Cotton swabs — pack of 6 boxes × 200 pieces</option><option value="swabs" data-i18n="p_swabs_bulk">Spanish stock — full cartons of 240 packs × 200</option><option value="swabs-de" data-i18n="p_swabs_de">German stock — full cartons of 420 packs × 200</option><option value="clips1" data-i18n="p_clips1_name">Claw Clip Set 1 · Coral &amp; Purple</option><option value="clips2" data-i18n="p_clips2_name">Claw Clip Set 2 · Mint &amp; Beige</option><option value="clips-bulk" data-i18n="p_clips_bulk">Individual claw clips — assortment to confirm</option></select></label><label><span data-i18n="order_quantity">Quantity</span><input id="order-quantity" name="quantity" type="number" min="1" max="99999" step="1" value="1" required aria-describedby="order-unit"></label><label id="order-carton-receipt" hidden><span data-i18n="order_carton_receipt">Collection or shipping</span><select name="cartonReceipt" disabled><option value="" data-i18n="order_carton_undecided">Undecided</option><option value="pickup" data-i18n="order_carton_pickup">Collection in Hamburg (22415)</option><option value="shipping" data-i18n="order_carton_shipping">Shipping within Germany</option></select></label><label id="order-postcode-field"><span data-i18n="order_postcode">Postcode (optional)</span><input id="order-postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" pattern="[0-9]{5}"></label><p id="order-unit">einzelne Produkte</p><p class="order-disclaimer" data-i18n="order_note">This prepares an enquiry; it does not place an order or take payment. You can review the message before sending.</p></form>
       <div class="wholesale-ctas">
         <a class="btn-wa" data-wa data-order-contact="whatsapp" data-cta-position="wholesale" href="https://wa.me/34634223898?text=Hallo%20Extendio!%20Ich%20interessiere%20mich%20f%C3%BCr%20Gro%C3%9Fhandelskonditionen.%20Produkte%2FMengen%3A%20" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.5 3.9 2.6 1 2.6.7 3.1.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
@@ -590,7 +567,7 @@
       <p class="kicker" data-i18n="about_kicker">About us</p>
       <h2 data-i18n="about_h2">Extendio — from Alicante to you</h2>
       <p data-i18n="about_p1">Extendio was founded by Juri Vaal in Alicante, Spain. Having grown up in Germany and now living in Spain, he brings a European perspective on design and everyday practicality to the brand.</p>
-      <p data-i18n="about_p2">We develop hair accessories and salon equipment with clear, verifiable material facts. Our products are available through Amazon or directly from Extendio on request, for individual items as well as larger quantities.</p>
+      <p data-i18n="about_p2">We develop hair accessories for everyday and salon use with clear, verifiable material facts. Our products are available through Amazon or directly from Extendio on request, for individual items as well as larger quantities.</p>
     </div>
   </div>
 </section>
@@ -600,7 +577,7 @@
   <div class="footer-grid">
     <div>
       <span class="logo"><img src="assets/logo.png" alt="Extendio"></span>
-      <p data-i18n="footer_tagline">Hair accessories and salon equipment from Alicante.</p>
+      <p data-i18n="footer_tagline">Hair accessories for everyday and salon use from Alicante.</p>
       <div class="social-row">
         <a href="https://www.facebook.com/profile.php?id=61568506190195" target="_blank" rel="noopener" aria-label="Facebook">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12"/></svg>
@@ -676,7 +653,6 @@ const ASIN = {
   swabs:'B0FZM98G9B',
   clipsSet1:'B0GM6Y1D2G',
   clipsSet2:'B0GQ46QVKM',
-  trolley:'B0DKJW844F'
 };
 /* Amazon Attribution: misst externe Klicks und nachgelagerte Amazon-Conversions.
    Die Farbvarianten einer Bürstengröße teilen sich bewusst dieselbe Anzeigengruppe. */
@@ -692,7 +668,6 @@ const ATTRIBUTION_DE = {
   swabs:'?maas=maas_adg_F54DD3AFD3762CFFF51D38DE4ECB2724_afap_abs&ref_=aa_maas&tag=maas',
   clipsSet1:'?maas=maas_adg_70AAAC75B6FB88E9C982FB2C4848DC1E_afap_abs&ref_=aa_maas&tag=maas',
   clipsSet2:'?maas=maas_adg_6B690D3738FF3BD9DD517B07BAD7CB31_afap_abs&ref_=aa_maas&tag=maas',
-  trolley:'?maas=maas_adg_439851B40722F1B5A72B84D892FB39BC_afap_abs&ref_=aa_maas&tag=maas'
 };
 const ATTRIBUTION_ES = {
   miniNegro:'?maas=maas_adg_C79490EB0344640BF6976C7A727E3E97_afap_abs&ref_=aa_maas&tag=maas',
@@ -706,7 +681,6 @@ const ATTRIBUTION_ES = {
   swabs:'?maas=maas_adg_344285AF5F422F4DD15104F90B2958B9_afap_abs&ref_=aa_maas&tag=maas',
   clipsSet1:'?maas=maas_adg_B5250B694F0E59126FB1C3BA19B39602_afap_abs&ref_=aa_maas&tag=maas',
   clipsSet2:'?maas=maas_adg_D4A58E9F22D57C19B77C875FF153E1DF_afap_abs&ref_=aa_maas&tag=maas',
-  trolley:'?maas=maas_adg_45A403A7826DB517DED5B9DEA6BBE6FC_afap_abs&ref_=aa_maas&tag=maas'
 };
 const ATTRIBUTION = {de:ATTRIBUTION_DE, es:ATTRIBUTION_ES, en:ATTRIBUTION_DE};
 const GUIDE_ROUTES = {
@@ -715,7 +689,6 @@ const GUIDE_ROUTES = {
   swabs:{de:'/de/bambus-wattestaebchen/',es:'/es/bastoncillos-bambu/',en:'/en/bamboo-cotton-swabs/'},
   clips1:{de:'/de/haarklammer-set-1/',es:'/es/set-pinzas-pelo-1/',en:'/en/claw-clip-set-1/'},
   clips2:{de:'/de/haarklammer-set-2/',es:'/es/set-pinzas-pelo-2/',en:'/en/claw-clip-set-2/'},
-  trolley:{de:'/de/friseurwagen/',es:'/es/carrito-peluqueria/',en:'/en/salon-trolley/'}
 };
 
 /* Keine Preise mehr im Code hinterlegt: amazon.de/.es/.co.uk haben unterschiedliche
@@ -759,10 +732,7 @@ de:{
   local_cta:'Anzeige und Verfügbarkeit ansehen',
   local_swabs_desc:'100 € inkl. MwSt. je vollem Karton mit 240 Packungen à 200 Wattestäbchen. Spanischer Bestand: drei volle Kartons. Abholung nach Vereinbarung oder Versand nach Bestätigung von Verpackung und Kosten. Menge und Übergabetermin vor der Zahlung bestätigen.',
   local_swabs:'240 Boxen Wattestäbchen × 200 Stück',
-  trolley_country:'Dieses Angebot gilt innerhalb Spaniens. Bitte Spanien als Lieferland wählen.',
-  local_trolley_desc:'65 € inkl. MwSt. für einen neuen Extendio Friseurwagen. Abholung nach Vereinbarung; Versand nach Bestätigung von Verpackung und Kosten. Verfügbarkeit und Übergabetermin bestätigen wir vor der Zahlung.',
-  local_trolley:'Neuer Friseurwagen · 65 € inkl. MwSt.',
-  direct_p:'Neue Friseurwagen und volle 240er-Kartons Wattestäbchen aus dem spanischen Bestand. Abholung nach Vereinbarung oder Versand nach Bestätigung von Verpackung und Kosten. Verfügbarkeit und Übergabetermin vor der Zahlung bestätigen.',
+  direct_p:'Volle 240er-Kartons Wattestäbchen aus dem spanischen Bestand. Abholung nach Vereinbarung oder Versand nach Bestätigung von Verpackung und Kosten. Verfügbarkeit und Übergabetermin vor der Zahlung bestätigen.',
   direct_h:'Direkt bei Extendio',
   order_unit:'Stück oder Sets, je nach ausgewähltem Produkt.',
   order_note:'Dies bereitet eine Anfrage vor; es wird keine Bestellung aufgegeben und keine Zahlung ausgelöst. Sie können die Nachricht vor dem Senden prüfen.',
@@ -772,8 +742,6 @@ de:{
   order_carton_subtotal:'Warenwert der gewählten Kartons: {gross} € inkl. 19 % MwSt. Versand kommt gegebenenfalls hinzu.',
   order_carton_undecided:'Noch offen',
   order_carton_pickup:'Abholung in 22415 Hamburg',
-  order_trolley_pickup:'Abholung in Alicante nach Vereinbarung',
-  order_trolley_shipping:'Versand innerhalb Spaniens',
   order_carton_shipping:'Versand innerhalb Deutschlands',
   order_quantity:'Menge',
   order_product:'Produkt',
@@ -788,7 +756,7 @@ de:{
   alt_phil:'Stillleben mit Weizenähren und Bambus — die natürlichen Rohstoffe der Extendio-Produkte',
   hero_kicker:'Haar-Accessoires · Alicante',
   hero_h1:'Schönes Haar beginnt mit dem <em>richtigen Werkzeug</em>.',
-  hero_sub:'Mini- und L-Bürsten, Haarklammern, Bambus-Wattestäbchen und Friseurwagen. Finden Sie Ihr Produkt oder fragen Sie direkt bei uns an.',
+  hero_sub:'Mini- und L-Bürsten, Haarklammern und Bambus-Wattestäbchen. Finden Sie Ihr Produkt oder fragen Sie direkt bei uns an.',
   cta_view:'Produkte entdecken', cta_all:'Direkt anfragen', cta_buy:'Auf Amazon kaufen',
   hero_note:'Verkauf und Lieferung ausschließlich in Spanien und Deutschland.',
   products_kicker:'Sortiment', products_h2:'Unsere Produkte', cta_details:'Details & Erfahrungen',
@@ -831,16 +799,13 @@ de:{
   wa_text:'Hallo Extendio! Ich möchte eine Bestellung anfragen. Produkt und Menge: · Lieferland (Spanien oder Deutschland): · Postleitzahl: ',
   mail_subject:'Bestellanfrage Extendio',
   b2b_kicker:'Für Profis & Salons', b2b_h2:'Extendio im Salon',
-  b2b_desc:'Von der Entwirrbürste an der Waschstation über Haarklammern beim Farbtermin bis zum Salon Trolley am Stuhl: Unsere Produkte sind auch für den professionellen Salonalltag gedacht. Größere Stückzahlen können direkt bei uns angefragt werden.',
+  b2b_desc:'Entwirrbürsten für die Haarpflege an der Waschstation und Haarklammern zum Abteilen beim Färben gehören zu unserem Sortiment für den Salon. Größere Stückzahlen können direkt bei uns angefragt werden.',
   cta_b2b:'Großhandelskonditionen anfragen',
-  badge_salon:'Für Profis & Salons',
-  p_trolley_name:'Salon Trolley',
-  p_trolley_desc:'Höhenverstellbarer Arbeitswagen mit Ablage, zwei herausnehmbaren Schalen, Werkzeug-Öffnungen und laufruhigen Rollen — für Extensions, Farbe und Styling am Stuhl.',
   about_kicker:'Über uns', about_h2:'Extendio — aus Alicante zu Ihnen',
   about_p1:'Extendio wurde von Juri Vaal in Alicante gegründet. In Deutschland aufgewachsen und heute in Spanien zu Hause, verbindet er in der Marke einen europäischen Blick auf Design und Alltagstauglichkeit.',
-  about_p2:'Wir entwickeln Haar-Accessoires und Salon-Zubehör mit klaren, belegbaren Materialangaben. Unsere Produkte erhalten Sie über Amazon oder direkt auf Anfrage bei Extendio — für einzelne Artikel ebenso wie für größere Mengen.',
+  about_p2:'Wir entwickeln Haar-Accessoires für Alltag und Salon mit klaren, belegbaren Materialangaben. Unsere Produkte erhalten Sie über Amazon oder direkt auf Anfrage bei Extendio — für einzelne Artikel ebenso wie für größere Mengen.',
   founder_caption:'Juri Vaal · Gründer von Extendio', alt_founder:'Juri Vaal, Gründer von Extendio',
-  footer_tagline:'Haar-Accessoires und Salon-Zubehör aus Alicante.',
+  footer_tagline:'Haar-Accessoires für Alltag und Salon aus Alicante.',
   footer_contact_h:'Anschrift', footer_reach_h:'Kontakt', footer_lang_h:'Sprache', footer_legal_h:'Rechtliches',
   legal_notice:'Impressum', privacy_label:'Datenschutz', cookie_settings:'Cookie-Einstellungen',
   footer_marketplaces:'Erhältlich über Amazon.de · Amazon.es · direkt bei Extendio',
@@ -852,9 +817,6 @@ de:{
   alt_swabs:'Extendio Bambus-Wattestäbchen, 6 Boxen à 200 Stück',
   alt_clips1:'Extendio Haarklammer-Set 1 — vier Claw Clips in Koralle, Lila, Lavendel und Beige',
   alt_clips2:'Extendio Haarklammer-Set 2 — vier Claw Clips in Mint, Lavendel und Beige',
-  alt_trolley:'Extendio Salon Trolley mit Zubehör',
-  trolley_status:'Neu · 65 € inkl. MwSt. pro Stück · Spanien',
-  cta_status:'Status ansehen',
 },
 es:{
   alt_swabs_de_carton:'Caja de transporte abierta con envases EXTENDIO de 200 unidades',
@@ -893,10 +855,7 @@ es:{
   local_cta:'Ver anuncio y disponibilidad',
   local_swabs_desc:'100 € IVA incluido por caja completa de 240 envases de 200 bastoncillos. Existencias en España: tres cajas completas. Recogida por acuerdo o envío tras confirmar embalaje y coste. Confirmamos cantidad y fecha de entrega antes del pago.',
   local_swabs:'240 cajas de bastoncillos × 200 uds.',
-  trolley_country:'Esta oferta está disponible en España. Selecciona España como país de entrega.',
-  local_trolley_desc:'65 € IVA incluido por un carrito Extendio nuevo. Recogida por acuerdo o envío tras confirmar embalaje y coste. Confirmamos disponibilidad y fecha de entrega antes del pago.',
-  local_trolley:'Carrito nuevo · 65 € IVA incluido',
-  direct_p:'Carritos nuevos y cajas completas de 240 envases de bastoncillos de nuestras existencias en España. Recogida por acuerdo o envío tras confirmar embalaje y coste. Confirmamos disponibilidad y fecha de entrega antes del pago.',
+  direct_p:'Cajas completas de 240 envases de bastoncillos de nuestras existencias en España. Recogida por acuerdo o envío tras confirmar embalaje y coste. Confirmamos disponibilidad y fecha de entrega antes del pago.',
   direct_h:'Compra directa a Extendio',
   order_unit:'Unidades o packs, según el producto seleccionado.',
   order_note:'Esto prepara una consulta; no confirma un pedido ni realiza ningún pago. Puedes revisar el mensaje antes de enviarlo.',
@@ -906,8 +865,6 @@ es:{
   order_carton_subtotal:'Importe de las cajas seleccionadas: {gross} € con IVA alemán del 19 %. Envío aparte si corresponde.',
   order_carton_undecided:'Por decidir',
   order_carton_pickup:'Recogida en Hamburgo (22415)',
-  order_trolley_pickup:'Recogida en Alicante con cita previa',
-  order_trolley_shipping:'Envío dentro de España',
   order_carton_shipping:'Envío dentro de Alemania',
   order_quantity:'Cantidad',
   order_product:'Producto',
@@ -922,7 +879,7 @@ es:{
   alt_phil:'Bodegón con espigas de trigo y bambú — las materias primas naturales de los productos Extendio',
   hero_kicker:'Accesorios para el pelo · Alicante',
   hero_h1:'El pelo bonito empieza con la <em>herramienta adecuada</em>.',
-  hero_sub:'Cepillos Mini y L, pinzas, bastoncillos de bambú y carritos de peluquería. Elige tu producto o consúltanos para un pedido directo.',
+  hero_sub:'Cepillos Mini y L, pinzas y bastoncillos de bambú. Elige tu producto o consúltanos para un pedido directo.',
   cta_view:'Explorar productos', cta_all:'Pedido directo', cta_buy:'Comprar en Amazon',
   hero_note:'Venta y entrega exclusivamente en España y Alemania.',
   products_kicker:'Catálogo', products_h2:'Nuestros productos', cta_details:'Detalles y opiniones',
@@ -965,16 +922,13 @@ es:{
   wa_text:'¡Hola Extendio! Quiero consultar un pedido. Producto y cantidad: · Destino (España o Alemania): · Código postal: ',
   mail_subject:'Consulta de pedido Extendio',
   b2b_kicker:'Para profesionales y salones', b2b_h2:'Extendio en el salón',
-  b2b_desc:'Desde el cepillo desenredante en el lavacabezas hasta las pinzas durante el color y el carrito junto al sillón: nuestros productos también están pensados para el trabajo profesional en el salón. Puedes consultarnos directamente por cantidades mayores.',
+  b2b_desc:'Nuestro surtido para el salón incluye cepillos desenredantes para el lavacabezas y pinzas para separar el cabello durante la coloración. Puedes consultarnos directamente por cantidades mayores.',
   cta_b2b:'Solicitar condiciones mayoristas',
-  badge_salon:'Para profesionales y salones',
-  p_trolley_name:'Salon Trolley',
-  p_trolley_desc:'Carrito de trabajo regulable en altura con bandeja, dos cubetas extraíbles, soportes para herramientas y ruedas suaves — para extensiones, color y estilismo junto al sillón.',
   about_kicker:'Sobre nosotros', about_h2:'Extendio — desde Alicante hasta ti',
   about_p1:'Extendio fue fundada por Juri Vaal en Alicante. Creció en Alemania y actualmente vive en España, aportando a la marca una perspectiva europea sobre el diseño y la funcionalidad cotidiana.',
-  about_p2:'Desarrollamos accesorios para el pelo y equipamiento para salones con datos de materiales claros y verificables. Puedes obtener nuestros productos en Amazon o consultarnos directamente, tanto para artículos individuales como para cantidades mayores.',
+  about_p2:'Desarrollamos accesorios para el pelo de uso diario y profesional con datos de materiales claros y verificables. Puedes obtener nuestros productos en Amazon o consultarnos directamente, tanto para artículos individuales como para cantidades mayores.',
   founder_caption:'Juri Vaal · Fundador de Extendio', alt_founder:'Juri Vaal, fundador de Extendio',
-  footer_tagline:'Accesorios para el pelo y equipamiento para salones, desde Alicante.',
+  footer_tagline:'Accesorios para el pelo de uso diario y profesional, desde Alicante.',
   footer_contact_h:'Dirección', footer_reach_h:'Contacto', footer_lang_h:'Idioma', footer_legal_h:'Legal',
   legal_notice:'Aviso Legal', privacy_label:'Privacidad', cookie_settings:'Configuración de cookies',
   footer_marketplaces:'Disponible en Amazon.es · Amazon.de · directamente en Extendio',
@@ -986,9 +940,6 @@ es:{
   alt_swabs:'Bastoncillos de bambú Extendio, 6 cajas de 200 unidades',
   alt_clips1:'Set de pinzas Extendio 1 — cuatro claw clips en coral, lila, lavanda y beige',
   alt_clips2:'Set de pinzas Extendio 2 — cuatro claw clips en menta, lavanda y beige',
-  alt_trolley:'Salon Trolley Extendio con accesorios',
-  trolley_status:'Nuevo · 65 € IVA incluido por unidad · España',
-  cta_status:'Ver estado',
 },
 en:{
   alt_swabs_de_carton:'Open transport carton with EXTENDIO packs of 200 swabs',
@@ -1027,10 +978,7 @@ en:{
   local_cta:'View listing and availability',
   local_swabs_desc:'€100 including VAT per full carton of 240 packs of 200 cotton swabs. Spanish stock: three full cartons. Collection by arrangement or shipping after packaging and cost are confirmed. Quantity and handover date are confirmed before payment.',
   local_swabs:'240 cotton swab boxes × 200 pieces',
-  trolley_country:'This offer is available within Spain. Please select Spain as the delivery country.',
-  local_trolley_desc:'€65 including VAT for one new Extendio salon trolley. Collection by arrangement or shipping after packaging and cost are confirmed. We confirm availability and handover date before payment.',
-  local_trolley:'New salon trolley · €65 including VAT',
-  direct_p:'New salon trolleys and full cartons of 240 cotton-swab packs from our Spanish stock. Collection by arrangement or shipping after packaging and cost are confirmed. Availability and handover date are confirmed before payment.',
+  direct_p:'Full cartons of 240 cotton-swab packs from our Spanish stock. Collection by arrangement or shipping after packaging and cost are confirmed. Availability and handover date are confirmed before payment.',
   direct_h:'Direct from Extendio',
   order_unit:'Units or sets, according to the selected product.',
   order_note:'This prepares an enquiry; it does not place an order or take payment. You can review the message before sending.',
@@ -1040,8 +988,6 @@ en:{
   order_carton_subtotal:'Subtotal for the selected cartons: €{gross} including 19% German VAT. Shipping is extra if applicable.',
   order_carton_undecided:'Undecided',
   order_carton_pickup:'Collection in Hamburg (22415)',
-  order_trolley_pickup:'Collection in Alicante by arrangement',
-  order_trolley_shipping:'Shipping within Spain',
   order_carton_shipping:'Shipping within Germany',
   order_quantity:'Quantity',
   order_product:'Product',
@@ -1056,7 +1002,7 @@ en:{
   alt_phil:'Still life with wheat ears and bamboo — the natural raw materials of Extendio products',
   hero_kicker:'Hair accessories · Alicante',
   hero_h1:'Beautiful hair starts with the <em>right tools</em>.',
-  hero_sub:'Mini and L brushes, claw clips, bamboo cotton swabs and salon trolleys. Find your product or contact us for a direct order.',
+  hero_sub:'Mini and L brushes, claw clips and bamboo cotton swabs. Find your product or contact us for a direct order.',
   cta_view:'Explore products', cta_all:'Enquire directly', cta_buy:'Buy on Amazon',
   hero_note:'Sales and delivery exclusively in Spain and Germany.',
   products_kicker:'Range', products_h2:'Our products', cta_details:'Details & customer experiences',
@@ -1099,16 +1045,13 @@ en:{
   wa_text:'Hello Extendio! I would like to enquire about an order. Product and quantity: · Destination (Spain or Germany): · Postcode: ',
   mail_subject:'Extendio order enquiry',
   b2b_kicker:'For professionals & salons', b2b_h2:'Extendio in the salon',
-  b2b_desc:'From the detangling brush at the backwash to claw clips during colour work and the trolley at the chair: our products are also designed for professional salon routines. Larger quantities can be requested directly from us.',
+  b2b_desc:'Our salon range includes detangling brushes for use at the backwash and claw clips for sectioning hair during colour work. Larger quantities can be requested directly from us.',
   cta_b2b:'Ask about wholesale terms',
-  badge_salon:'For professionals & salons',
-  p_trolley_name:'Salon Trolley',
-  p_trolley_desc:'Height-adjustable workstation with a tray, two removable bowls, tool holders and smooth-running castors — for extensions, colour and styling at the chair.',
   about_kicker:'About us', about_h2:'Extendio — from Alicante to you',
   about_p1:'Extendio was founded by Juri Vaal in Alicante, Spain. Having grown up in Germany and now living in Spain, he brings a European perspective on design and everyday practicality to the brand.',
-  about_p2:'We develop hair accessories and salon equipment with clear, verifiable material facts. Our products are available through Amazon or directly from Extendio on request, for individual items as well as larger quantities.',
+  about_p2:'We develop hair accessories for everyday and salon use with clear, verifiable material facts. Our products are available through Amazon or directly from Extendio on request, for individual items as well as larger quantities.',
   founder_caption:'Juri Vaal · Founder of Extendio', alt_founder:'Juri Vaal, founder of Extendio',
-  footer_tagline:'Hair accessories and salon equipment from Alicante.',
+  footer_tagline:'Hair accessories for everyday and salon use from Alicante.',
   footer_contact_h:'Address', footer_reach_h:'Contact', footer_lang_h:'Language', footer_legal_h:'Legal',
   legal_notice:'Legal Notice', privacy_label:'Privacy Policy', cookie_settings:'Cookie settings',
   footer_marketplaces:'Available through Amazon.de · Amazon.es · directly from Extendio',
@@ -1120,15 +1063,12 @@ en:{
   alt_swabs:'Extendio bamboo cotton swabs, 6 boxes of 200',
   alt_clips1:'Extendio claw clip set 1 — four clips in coral, purple, lavender and beige',
   alt_clips2:'Extendio claw clip set 2 — four clips in mint, lavender and beige',
-  alt_trolley:'Extendio salon trolley with accessories',
-  trolley_status:'New · €65 including VAT per unit · Spain',
-  cta_status:'View status',
 }};
 
 const META_DESC = {
-  de:'Extendio: Entwirrbürsten, Bambus-Wattestäbchen, Haarklammern und Salon-Zubehör aus Alicante. Über Amazon oder direkt bei Extendio erhältlich.',
-  es:'Extendio: cepillos desenredantes, bastoncillos de bambú, pinzas para el pelo y equipamiento para salones desde Alicante. Disponibles en Amazon o directamente en Extendio.',
-  en:'Extendio: detangling brushes with 29% bio-based content (ASTM D6866), bamboo cotton swabs, claw clips and salon equipment. Available through Amazon or directly from Extendio.'
+  de:'Extendio: Entwirrbürsten, Bambus-Wattestäbchen und Haarklammern aus Alicante. Über Amazon oder direkt bei Extendio erhältlich.',
+  es:'Extendio: cepillos desenredantes, bastoncillos de bambú y pinzas para el pelo desde Alicante. Disponibles en Amazon o directamente en Extendio.',
+  en:'Extendio: detangling brushes with 29% bio-based content (ASTM D6866), bamboo cotton swabs and claw clips. Available through Amazon or directly from Extendio.'
 };
 const TITLES = {
   de:'Extendio — Haar-Accessoires aus Alicante',
@@ -1308,7 +1248,7 @@ setLang(initial);
   document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 })();
 </script>
-<script src="assets/direct-order.js?v=20261115-enquiry-history"></script>
+<script src="assets/direct-order.js?v=20261209-inventory"></script>
 <script src="assets/consent.js?v=20260903c"></script>
 </body>
 </html>

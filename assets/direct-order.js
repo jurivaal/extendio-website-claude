@@ -10,7 +10,7 @@
   const postcodeField = form.querySelector('#order-postcode-field');
   const postcodeLabel = postcodeField.querySelector('[data-i18n]');
   const unit = form.querySelector('#order-unit');
-  const localDeliveryCountries = { trolley: 'ES', 'swabs-de': 'DE' };
+  const localDeliveryCountries = { 'swabs-de': 'DE' };
   const sectionLinks = Array.from(document.querySelectorAll('a[href*="#"]')).filter(link => {
     const target = new URL(link.href);
     return target.origin === location.origin && target.pathname === location.pathname
@@ -28,7 +28,6 @@
   form.appendChild(summary);
   const terms = () => {
     const t = I18N[document.documentElement.lang] || I18N.de;
-    if (product.value === 'trolley') return country.value === localDeliveryCountries.trolley ? t.local_trolley_desc : t.trolley_country;
     if (product.value === 'swabs') return t.local_swabs_desc;
     const quantity = Number(quantityInput.value);
     const money = value => value.toLocaleString(document.documentElement.lang, {minimumFractionDigits:2, maximumFractionDigits:2});
@@ -51,15 +50,14 @@
     clips1:'order_unit_clips_set', clips2:'order_unit_clips_set', 'clips-bulk':'order_unit_clips'})[product.value] || 'order_unit_items';
   const refresh = ({ preserveSection = false } = {}) => {
     const t = I18N[document.documentElement.lang] || I18N.de;
-    const localTrolley = product.value === 'trolley';
     const deliveryCountry = localDeliveryCountries[product.value];
     const showReceipt = deliveryCountry === country.value;
     if (receiptProduct !== product.value) {
       cartonReceipt.value = '';
       receiptProduct = product.value;
     }
-    cartonReceipt.options[1].textContent = t[localTrolley ? 'order_trolley_pickup' : 'order_carton_pickup'];
-    cartonReceipt.options[2].textContent = t[localTrolley ? 'order_trolley_shipping' : 'order_carton_shipping'];
+    cartonReceipt.options[1].textContent = t.order_carton_pickup;
+    cartonReceipt.options[2].textContent = t.order_carton_shipping;
     cartonReceiptField.hidden = cartonReceipt.disabled = !showReceipt;
     postcodeField.hidden = postcode.disabled = showReceipt && cartonReceipt.value === 'pickup';
     postcode.required = showReceipt && cartonReceipt.value === 'shipping';
@@ -114,6 +112,12 @@
     if (!Array.from(product.options).some(option => option.value === requestedProduct)) {
       product.selectedIndex = 0;
       quantityInput.value = 1;
+      if (requestedProduct !== null) {
+        const catalogue = new URL(location.href);
+        ['product', 'quantity', 'country'].forEach(key => catalogue.searchParams.delete(key));
+        if (catalogue.hash === '#order-enquiry') catalogue.hash = 'produkte';
+        history.replaceState(null, '', catalogue);
+      }
       return;
     }
     product.value = requestedProduct;

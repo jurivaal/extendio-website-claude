@@ -2,8 +2,7 @@
 
 > Extendio is a hair-accessories brand founded by Juri Vaal in Alicante, Spain.
 > Products: detangling hairbrushes with a cat-ear spiral design, bamboo cotton swabs (bamboo stem,
-> 100% cotton tips), claw clips made from bio-polypropylene with wheat-straw fibre, and a salon trolley
-> for professionals. Products are available through Amazon in Germany and Spain (amazon.de and
+> 100% cotton tips), and claw clips made from bio-polypropylene with wheat-straw fibre. Products are available through Amazon in Germany and Spain (amazon.de and
 > amazon.es) and directly from Extendio on request. Sales and delivery are restricted to Spain and Germany. The English language does not imply UK or other international delivery. Direct quotes confirm stock, tax, shipping and delivery time before payment. The website is a product catalogue and contact point.
 
 Key facts:
@@ -21,7 +20,6 @@ Key facts:
 - [Bamboo cotton swabs — DE](https://extendio.es/de/bambus-wattestaebchen/), [ES](https://extendio.es/es/bastoncillos-bambu/), [EN](https://extendio.es/en/bamboo-cotton-swabs/)
 - [Claw clip set 1 — DE](https://extendio.es/de/haarklammer-set-1/), [ES](https://extendio.es/es/set-pinzas-pelo-1/), [EN](https://extendio.es/en/claw-clip-set-1/)
 - [Claw clip set 2 — DE](https://extendio.es/de/haarklammer-set-2/), [ES](https://extendio.es/es/set-pinzas-pelo-2/), [EN](https://extendio.es/en/claw-clip-set-2/)
-- [Salon trolley guide — DE](https://extendio.es/de/friseurwagen/), [ES](https://extendio.es/es/carrito-peluqueria/), [EN](https://extendio.es/en/salon-trolley/)
 - [Legal notice](https://extendio.es/legal.html)
 - [Privacy policy](https://extendio.es/privacy.html)
 - [Cookie policy](https://extendio.es/cookies.html)
