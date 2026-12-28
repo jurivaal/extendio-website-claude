@@ -388,8 +388,8 @@
       <table aria-labelledby="swab-offer-title">
         <thead><tr><th scope="col" data-i18n="bulk_lots">Kartons</th><th scope="col" data-i18n="bulk_net">Netto je Packung</th><th scope="col" data-i18n="bulk_gross">Gesamt inkl. MwSt.</th></tr></thead>
         <tbody>
-          <tr><th scope="row" data-i18n="bulk_one">1</th><td data-i18n="bulk_rate1">≈ 0,4382 €</td><td data-i18n="bulk_total1">219,00 € für 1</td></tr>
-          <tr><th scope="row" data-i18n="bulk_five">ab 5</th><td data-i18n="bulk_rate5">0,42 €</td><td data-i18n="bulk_total5">1.049,58 € für 5</td></tr>
+          <tr><th scope="row" data-i18n="bulk_one">1–4</th><td data-i18n="bulk_rate1">≈ 0,4382 €</td><td data-i18n="bulk_total1">219,00 € für 1</td></tr>
+          <tr><th scope="row" data-i18n="bulk_five">5–9</th><td data-i18n="bulk_rate5">0,42 €</td><td data-i18n="bulk_total5">1.049,58 € für 5</td></tr>
           <tr><th scope="row" data-i18n="bulk_ten">ab 10</th><td data-i18n="bulk_rate10">0,37 €</td><td data-i18n="bulk_total10">1.849,26 € für 10</td></tr>
         </tbody>
       </table>
@@ -397,7 +397,7 @@
     </div>
     <div class="swab-links">
       <a data-guide="swabsWholesale" href="/de/wattestaebchen-karton/" data-i18n="bulk_trade">Großhandel · 420 × 200</a>
-      <a data-guide="swabs" href="/de/bambus-wattestaebchen/" data-i18n="bulk_retail">Einzelkauf · 6 × 200</a>
+      <a data-guide="swabsRetail" href="/de/bambus-wattestaebchen/#retail" data-i18n="bulk_retail">Einzelkauf · 6 × 200</a>
       <details>
         <summary data-i18n="bulk_more">Versand und Abholung</summary>
         <p data-i18n="local_swabs_de">Versand nur innerhalb Deutschlands. Die Kosten hängen von Gewicht und Postleitzahl ab. Vor der Zahlung bestätigen wir Menge, Verpackung, Versandkosten und Übergabetermin.</p>
@@ -769,6 +769,7 @@ const GUIDE_ROUTES = {
   swabsWholesale:{de:'/de/wattestaebchen-karton/',es:'/es/bastoncillos-mayorista/',en:'/en/cotton-swabs-wholesale/'},
   mini:{de:'/de/mini-entwirrbuerste/',es:'/es/cepillo-mini-desenredante/',en:'/en/mini-detangling-brush/'},
   large:{de:'/de/entwirrbuerste-l/',es:'/es/cepillo-desenredante-l/',en:'/en/detangling-brush-l/'},
+  swabsRetail:{de:'/de/bambus-wattestaebchen/#retail',es:'/es/bastoncillos-bambu/#retail',en:'/en/bamboo-cotton-swabs/#retail'},
   swabs:{de:'/de/bambus-wattestaebchen/',es:'/es/bastoncillos-bambu/',en:'/en/bamboo-cotton-swabs/'},
   clips1:{de:'/de/haarklammer-set-1/',es:'/es/set-pinzas-pelo-1/',en:'/en/claw-clip-set-1/'},
   clips2:{de:'/de/haarklammer-set-2/',es:'/es/set-pinzas-pelo-2/',en:'/en/claw-clip-set-2/'},
@@ -785,8 +786,8 @@ de:{
   bulk_lots:'Kartons',
   bulk_net:'Netto je Packung',
   bulk_gross:'Gesamt inkl. MwSt.',
-  bulk_one:'1',
-  bulk_five:'ab 5',
+  bulk_one:'1–4',
+  bulk_five:'5–9',
   bulk_ten:'ab 10',
   bulk_rate1:'≈ 0,4382 €',
   bulk_rate5:'0,42 €',
@@ -928,8 +929,8 @@ es:{
   bulk_lots:'Cajas',
   bulk_net:'Neto por envase',
   bulk_gross:'Total con IVA',
-  bulk_one:'1',
-  bulk_five:'desde 5',
+  bulk_one:'1–4',
+  bulk_five:'5–9',
   bulk_ten:'desde 10',
   bulk_rate1:'≈ 0,4382 €',
   bulk_rate5:'0,42 €',
@@ -1071,8 +1072,8 @@ en:{
   bulk_lots:'Cartons',
   bulk_net:'Net per pack',
   bulk_gross:'Total incl. VAT',
-  bulk_one:'1',
-  bulk_five:'5+',
+  bulk_one:'1–4',
+  bulk_five:'5–9',
   bulk_ten:'10+',
   bulk_rate1:'≈ €0.4382',
   bulk_rate5:'€0.42',

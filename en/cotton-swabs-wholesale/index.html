@@ -38,11 +38,11 @@ main{padding:34px 0 25px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp
 .retail{display:inline-block;padding:13px 0;color:#63375e;text-underline-offset:4px}.choose>button{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.choose .grossline{font-size:15px;color:var(--ink);grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:3px 8px;flex-wrap:wrap;border-top:1px solid var(--fine);padding-top:6px}.grossline span:first-child{font-weight:500}.copy h1{font-size:clamp(34px,3.8vw,52px);line-height:1.13}.copy,main>*{min-width:0}#lot{position:sticky;top:15px;align-self:start;margin-top:12px}#lot img{max-height:70vh;object-fit:contain;background:#f8f2f0}.copy .caps{letter-spacing:.13em}#lot figcaption{flex-wrap:wrap;gap:4px}.copy{overflow-wrap:anywhere}.cta:focus-visible{outline:3px solid #9966c2;outline-offset:3px}
 @media(max-width:750px){#lot{position:static;margin-top:0}#lot img{max-height:31vh}#lot figcaption{margin-bottom:0}main{gap:14px}.copy h1{font-size:clamp(31px,8.4vw,40px)}.choose .grossline{font-size:14px}.copy .caps{letter-spacing:.08em}.retail{padding:9px 0}.delivery .toggle button{font-size:15px;padding-inline:5px}}
 @media(max-width:385px){.choose>button{column-gap:5px;font-size:16px}.choose .grossline{font-size:13px}.wrap{padding:0 12px}.langs a{min-width:39px}.copy h1{font-size:30px}}
-</style></head>
+.volume{font-size:17px;font-weight:600;margin:16px 0 10px}.volume input{background:#fff;text-align:center;border-radius:10px;height:44px;width:98px;padding:5px;border:1px solid #aa8da5;font-size:18px}#volumeError{color:#912641;font-size:16px}#remark{padding:10px 12px;border-radius:12px;background:#f6edf7}#net,#gross,#vat{white-space:nowrap}#summary>.row{flex-wrap:wrap;gap:4px 8px}#summary>.row>span:last-child,#gross{margin-left:auto}#selected{margin-left:0}</style></head>
 <body><div class="wrap">
 <header class="row"><a class="logo" href="/en/">Extend<i>io</i></a><nav class="langs" aria-label="Language"><a lang="de" hreflang="de" href="/de/wattestaebchen-karton/" >DE</a><a lang="es" hreflang="es" href="/es/bastoncillos-mayorista/" >ES</a><a lang="en" hreflang="en" href="/en/cotton-swabs-wholesale/" aria-current="page">EN</a></nav></header>
 <main><figure id="lot"><img src="/assets/carton-de-420-open-20261118-1280.jpg" alt="Open carton of Extendio cotton swabs"><figcaption><span>420 packs per carton</span>200 swabs per pack</figcaption>
-<a class="retail" href="/en/bamboo-cotton-swabs/">View the 6 × 200 retail pack →</a></figure>
+<a class="retail" href="/en/bamboo-cotton-swabs/#retail">View the 6 × 200 retail pack →</a></figure>
 <section class="copy">
 <p class="caps accent">Wholesale · Germany only</p><h1>Cotton swabs<br><i>with bamboo stems</i></h1>
 <p class="desc">Bamboo stems and cotton tips. Delivery and resale within Germany only.</p>
@@ -54,12 +54,14 @@ main{padding:34px 0 25px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp
 <span class="grossline"><span>5 cartons · €1,049.58 incl. VAT</span><span>plus shipping</span></span></button><button type="button" id="ten" data-qty="10 cartons" data-packs="4,200 packs" data-net="€1,554.00" data-carton="€155.40" data-unit="€0.37" data-gross="€1,849.26" aria-pressed="false">
 <span><b>10+ cartons</b><small>Select 10 cartons</small></span><span class="rate"><strong>€0.37</strong><small>net per pack of 200</small></span>
 <span class="grossline"><span>10 cartons · €1,849.26 incl. VAT</span><span>plus shipping</span></span></button></div>
-<p id="remark">Ask about other quantities.</p>
+<div class="volume row"><label for="volume">Number of cartons</label><input id="volume" type="text" inputmode="numeric" pattern="[1-9][0-9]{0,4}" value="1" autocomplete="off" aria-describedby="volumeError" required></div>
+<p role="alert" id="volumeError" hidden>Enter a whole number of cartons.</p><p id="remark" role="status" hidden>10 cartons cost €39.98 less than 9 before shipping.</p>
 <div aria-live="polite" aria-atomic="true" class="summary" id="summary">
 <div class="row cost"><span id="selected">1 carton</span><span id="packs">420 packs</span></div>
 <div class="row cost">Net per pack of 200 <span id="unit">approx. €0.4382</span></div>
 <div class="row cost">Net per carton <span id="carton">€184.03</span></div>
 <div class="row cost">Total excl. VAT <span id="net">€184.03</span></div>
+<div class="row cost">19% VAT <span id="vat">€34.97</span></div>
 <div class="row cost price-line">Total incl. 19% VAT<strong class="price" id="gross">€219.00</strong></div>
 <p id="freight">Shipping is extra and depends on weight and destination postcode.</p></div>
 <div class="delivery">
@@ -82,14 +84,39 @@ const t = {"emailTitle": "Enquiry · EXTENDIO cotton swabs", "greeting": "Hello,
 const id = key => document.getElementById(key);
 const mail = id('mail'), zip = id('zip');
 const choices = document.querySelectorAll('.choose button');
-let bundle = choices[0], shipping = false;
-function selectBundle(button) {
-  bundle = button;
-  for (const option of choices) option.setAttribute('aria-pressed',String(option === button));
-  id('selected').textContent = button.dataset.qty;
-  for (const key of ['packs','unit','carton','net','gross']) id(key).textContent=button.dataset[key];
+const labels = {"net": "excl. VAT", "vat": "19% VAT", "cartons": "cartons", "packs": "packs", "ship": "Shipping is charged separately."};
+const volume=id('volume'), fmt=document.documentElement.lang === 'en' ? 'en-IE' : 'de-DE';
+const eur=cents=>(cents/100).toLocaleString(fmt,{style:'currency',currency:'EUR'});
+let quote=null, shipping=false;
+function selectBundle(button){
+  volume.value=String([1,5,10][Array.from(choices).indexOf(button)]);
+  compute();
+}
+function compute(){
+  const raw=volume.value.trim();
+  const valid=/^[1-9][0-9]{0,4}$/.test(raw);
+  const n=valid ? Number(raw) : 0;
+  const tier=n>=10?2:n>=5?1:0;
+  choices.forEach((b,i)=>b.setAttribute('aria-pressed',String(valid && i===tier)));
+  id('summary').hidden=!valid;
+  id('volumeError').hidden=valid;
+  volume.setAttribute('aria-invalid',String(!valid));
+  id('remark').hidden=n!==9;
+  quote=null;
+  if(valid){
+    const rate=tier===2?37:tier===1?42:0;
+    const packs=420*n;
+    const net=rate ? packs*rate : Math.round(21900*n*100/119);
+    const gross=rate ? Math.round(net*119/100) : 21900*n;
+    const data=choices[tier].dataset;
+    quote={qty:n===1?data.qty:n+' '+labels.cartons,packs:packs.toLocaleString(fmt)+' '+labels.packs,
+      net:eur(net),gross:eur(gross),vat:eur(gross-net),unit:data.unit,carton:data.carton};
+    id('selected').textContent=quote.qty;
+    for(const key of ['packs','unit','carton','net','vat','gross'])id(key).textContent=quote[key];
+  }
   updateInquiry();
 }
+volume.oninput=compute;
 function selectDelivery(send) {
   shipping = send;
   id('pickup').setAttribute('aria-pressed',String(!shipping));
@@ -102,19 +129,19 @@ function selectDelivery(send) {
 }
 function updateInquiry(blurred = false) {
   const postcode = zip.value.trim();
-  const valid = !shipping || (/^[0-9]{5}$/.test(postcode) && postcode !== '00000');
+  const valid = !shipping || /^(?!00)[0-9]{5}$/.test(postcode);
   const showError = !valid && (blurred || postcode.length >= 5 || /[^0-9]/.test(postcode));
   id('error').hidden = !showError;
   zip.setAttribute('aria-invalid', String(showError));
   mail.removeAttribute('href');
-  mail.setAttribute('aria-disabled',String(!valid));
-  if (!valid || mail.hasAttribute('inert')) return;
-  const {qty,packs,gross} = bundle.dataset;
+  mail.setAttribute('aria-disabled',String(!valid || !quote));
+  if (!valid || !quote || mail.hasAttribute('inert')) return;
+  const {qty,packs,gross,net,vat} = quote;
   const method = shipping ? t.post.replace('{zip}',postcode) : t.pickup;
   const request = shipping ? t.shipAsk.replace('{zip}',postcode) : t.pickAsk;
   const subject = [t.emailTitle, qty, method].join(' · ');
   const body = [t.greeting,'',t.interest.replace('{qty}',qty)+' ('+packs+', '+t.size+').',
-    gross+' '+t.gross+' · '+method,'',request,'',t.end].join('\r\n');
+    net+' '+labels.net+' + '+vat+' ('+labels.vat+') = '+gross+' '+t.gross,method+(shipping?'. '+labels.ship:''),'',request,'',t.end].join('\r\n');
   mail.href = 'mailto:extendio.es@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 for (const option of choices) option.onclick = () => selectBundle(option);

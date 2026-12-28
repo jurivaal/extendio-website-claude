@@ -100,6 +100,7 @@ descriptions = {
 og_locales = {'de': 'de_DE', 'es': 'es_ES', 'en': 'en_GB'}
 markets = {'de': 'www.amazon.de', 'es': 'www.amazon.es', 'en': 'www.amazon.de'}
 guide_routes = {
+    'swabsRetail': {'de':'/de/bambus-wattestaebchen/#retail','es':'/es/bastoncillos-bambu/#retail','en':'/en/bamboo-cotton-swabs/#retail'},
     'swabsWholesale': {'de': '/de/wattestaebchen-karton/', 'es': '/es/bastoncillos-mayorista/', 'en': '/en/cotton-swabs-wholesale/'},
     'mini': {'de':'/de/mini-entwirrbuerste/','es':'/es/cepillo-mini-desenredante/','en':'/en/mini-detangling-brush/'},
     'large': {'de':'/de/entwirrbuerste-l/','es':'/es/cepillo-desenredante-l/','en':'/en/detangling-brush-l/'},
