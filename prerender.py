@@ -182,6 +182,13 @@ def render_language(lang):
             'target="_blank" rel="noopener">Anzeige auf Kleinanzeigen ansehen</a>'
         )
         out = out[:end_of_offer] + kleinanzeigen_link + out[end_of_offer:]
+    # Direct brush enquiries shipped from the corresponding local stock.
+    direct_brush = {'es': ('large', '<a class="guide-link" href="/es/duo/" style="display:block;border:1px solid currentColor;border-radius:14px;padding:10px 6px;text-decoration:none">Elige tus colores · 1 por 8,99 € o 2 por 14,99 €<small style="display:block;font-weight:400">IVA incluido · Envío aparte · España peninsular</small></a>'), 'de': ('mini', '<a class="guide-link" href="/de/duo/" style="display:block;border:1px solid currentColor;border-radius:14px;padding:10px 6px;text-decoration:none">Farben wählen · 1 für 8,99 € oder 2 für 14,99 €<small style="display:block;font-weight:400">Inkl. MwSt. · Zzgl. Versand · nur in Deutschland</small></a>')}
+    if lang in direct_brush:
+        brush_key, direct_link = direct_brush[lang]
+        guide = out.index(f'data-guide="{brush_key}"')
+        pos = out.index('</a>', guide) + len('</a>')
+        out = out[:pos] + '\n          ' + direct_link + out[pos:]
     if lang == 'es' and es_trade:
         out = out.replace('<form id="order-enquiry"', es_trade + '\n      <form id="order-enquiry"', 1)
     target = pathlib.Path(__file__).parent / lang / 'index.html'

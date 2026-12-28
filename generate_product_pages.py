@@ -83,6 +83,13 @@ def page(product, lang):
     primary_attr = f' data-buy="{product}"'
     primary_target = ' target="_blank" rel="noopener"'
     direct_link = f'<a class="back" href="{escape(enquiry_url, quote=True)}">{c["direct"]} →</a>'
+    direct_set = {
+        ('es', 'large'): ('<a class="back" href="/es/duo/">Elige tus colores · 1 por 8,99 € o 2 por 14,99 € →</a><p class="note">IVA incluido. Envío aparte · España peninsular.</p>', '<section class="final"><h2>Elige tu cepillo L</h2><p>Un cepillo L por 8,99 € o dos por 14,99 €. Añade dos pinzas por 3 €. IVA incluido. Envío aparte, solo a España peninsular. Confirmamos disponibilidad y total antes del pago.</p><a class="btn" href="/es/duo/">Combinar colores y consultar</a></section>'),
+        ('de', 'mini'): ('<a class="back" href="/de/duo/">Farben wählen · 1 für 8,99 € oder 2 für 14,99 € →</a><p class="note">Inkl. MwSt. Zzgl. Versand · nur in Deutschland.</p>', '<section class="final"><h2>Deine Mini, deine Farben</h2><p>Eine Mini für 8,99 € oder zwei für 14,99 €. Inkl. MwSt., zzgl. Versand. Versand nur innerhalb Deutschlands. Wir bestätigen Verfügbarkeit und Gesamtpreis vor der Zahlung.</p><a class="btn" href="/de/duo/">Farben wählen und anfragen</a></section>'),
+    }.get((lang, product))
+    offer = ""
+    if direct_set:
+        direct_link, offer = direct_set
     if lang == "es" and product in ("clips1", "clips2"):
         direct_link += '<p class="note"><a class="back" href="/es/#pinzas-profesionales">Ver lotes de 24 y 100 pinzas</a></p>'
     if lang == "de" and product == "swabs":
@@ -112,7 +119,7 @@ def page(product, lang):
 {reviews}
 <section class="section"><div class="wrap"><h2>{c["faq"]}</h2>{faqs}</div></section>
 <section class="section trust"><div class="wrap"><h2>{c["trust"]}</h2><div class="grid"><article class="box"><h3>{fact_h}</h3><p>{fact_p}</p></article><article class="box"><h3>{c["trust2h"]}</h3><p>{c["trust2p"]}</p></article><article class="box"><h3>{c["trust3h"]}</h3><p>{c["trust3p"]}</p></article></div></div></section>
-<section class="final"><h2>{c["finalh"]}</h2><p>{c["finalp"]} {c["market_scope"]}</p><a class="btn"{primary_attr} data-cta-position="product_guide_bottom" href="{primary_url}"{primary_target}>{c["buy"]}</a></section></main>
+{offer}<section class="final"><h2>{c["finalh"]}</h2><p>{c["finalp"]} {c["market_scope"]}</p><a class="btn"{primary_attr} data-cta-position="product_guide_bottom" href="{primary_url}"{primary_target}>{c["buy"]}</a></section></main>
 <footer><div class="wrap foot"><div><img src="/assets/logo.png" alt="Extendio"><p>Extendio · Alicante</p></div><div><p><a href="/{lang}/">{c["home"]}</a><br><a href="/{lang}/#grosshandel">B2B / Wholesale</a></p></div><div class="legal"><a href="/legal.html">{c["legal"]}</a><a href="/privacy.html">{c["privacy"]}</a><a href="/cookies.html">{c["cookies"]}</a><a href="#" data-cookie-settings>{c["settings"]}</a></div></div></footer>
 <script>document.addEventListener('click',function(e){{const a=e.target.closest('[data-buy]');if(a&&window.trackExtendioEvent)window.trackExtendioEvent('amazon_click',{{product_id:a.dataset.buy,marketplace:new URL(a.href).hostname,language:'{lang}',cta_position:a.dataset.ctaPosition,link_url:a.href}})}});if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{{v.removeAttribute('autoplay');v.pause()}});</script></body></html>"""
 
