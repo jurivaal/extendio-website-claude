@@ -16,7 +16,9 @@ src = HTML.read_text()
 # Preserve the approved Spanish-only trade section when rebuilding language routes.
 es_page = HTML.parent / "es" / "index.html"
 es_trade_match = re.search(r'<section id="pinzas-profesionales".*?</section>', es_page.read_text(), re.S) if es_page.exists() else None
-es_trade = es_trade_match.group(0) if es_trade_match else ""
+if not es_trade_match:
+    sys.exit("Vorhandenen ES-Großhandelsbereich vor dem Rendern prüfen.")
+es_trade = es_trade_match.group(0)
 
 def language_block(lang, next_lang=None):
     end = rf"\n\}},\n{next_lang}:\{{" if next_lang else r"\n\}\};"
