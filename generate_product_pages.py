@@ -71,8 +71,81 @@ DATA = {
  },
 }
 
+
+# All three versions describe the same German wholesale offer. The Spanish
+# 240-pack inventory is a separate enquiry option and must never be linked here.
+SWAB_OFFERS = {
+    "de": {
+        "path": "/de/wattestaebchen-karton/",
+        "title": "Bambus-Wattestäbchen",
+        "trade": "Großhandel · nur in Deutschland",
+        "carton": "Karton mit 420 Packungen à 200 Stück",
+        "rates": "Staffelpreise ansehen",
+        "pickup": "Abholung nach Absprache in 22415 Hamburg",
+        "retail": "Für zu Hause",
+        "pack": "6 Packungen à 200 Stück",
+        "view": "6er-Pack ansehen",
+        "direct": "6er-Pack direkt anfragen",
+        "scope": "Verkauf und Versand des 6er-Packs nur in Deutschland und Spanien.",
+    },
+    "es": {
+        "path": "/es/bastoncillos-mayorista/",
+        "title": "Bastoncillos de bambú",
+        "trade": "Venta al por mayor · solo en Alemania",
+        "carton": "Caja de 420 envases de 200 unidades",
+        "rates": "Ver precios por volumen",
+        "pickup": "Recogida con cita previa en 22415 Hamburgo",
+        "retail": "Para casa",
+        "pack": "6 envases de 200 unidades",
+        "view": "Ver el pack de 6",
+        "direct": "Consultar el pack de 6",
+        "scope": "El pack de 6 se vende y se envía solo en España y Alemania.",
+    },
+    "en": {
+        "path": "/en/cotton-swabs-wholesale/",
+        "title": "Bamboo cotton swabs",
+        "trade": "Wholesale · Germany only",
+        "carton": "Carton of 420 packs of 200 swabs",
+        "rates": "View wholesale prices",
+        "pickup": "Collection by appointment in 22415 Hamburg",
+        "retail": "For home use",
+        "pack": "6 packs of 200 swabs",
+        "view": "View the 6-pack",
+        "direct": "Enquire about the 6-pack",
+        "scope": "The 6-pack is sold and shipped only in Spain and Germany.",
+    },
+}
+
+
+def swab_options(lang, on_retail_page):
+    copy = SWAB_OFFERS[lang]
+    retail = f'/{lang}/{ROUTES["swabs"][lang]}/'
+    if on_retail_page:
+        retail += '#retail'
+    pickup = f'<span class="swab-pickup">{copy["pickup"]}</span>' if on_retail_page else ''
+    heading = 'p' if on_retail_page else 'h2'
+    where = 'swab-top' if on_retail_page else 'swab-bottom'
+    return (
+        f'<nav class="wrap swab-options {where}" aria-label="{copy["title"]}">'
+        f'<{heading} class="swab-title">{copy["title"]}</{heading}>'
+        f'<a class="swab-trade" href="{copy["path"]}">'
+        f'<span>{copy["trade"]}</span><strong>{copy["carton"]}</strong>{pickup}'
+        f'<span class="swab-action">{copy["rates"]} <span aria-hidden="true">→</span></span></a>'
+        f'<a class="swab-retail" href="{retail}">'
+        f'<span>{copy["retail"]}</span><strong>{copy["pack"]}</strong>'
+        f'<span class="swab-action">{copy["view"]} <span aria-hidden="true">→</span></span></a></nav>'
+    )
+
+
 def page(product, lang):
     c, d = dict(COMMON[lang]), dict(DATA[product][lang])
+    is_swab = product == "swabs"
+    swab_top = swab_options(lang, True) if is_swab else ""
+    swab_bottom = "" if is_swab else swab_options(lang, False)
+    retail_id = ' id="retail"' if is_swab else ""
+    if is_swab:
+        c["direct"] = SWAB_OFFERS[lang]["direct"]
+        c["market_scope"] = SWAB_OFFERS[lang]["scope"]
     enquiry_product = 'swabs-pack' if product == 'swabs' else product
     enquiry_url = f'/{lang}/?product={enquiry_product}&quantity=1#order-enquiry'
     route = ROUTES[product][lang]
@@ -112,14 +185,14 @@ def page(product, lang):
     fact_h = d.get("facth", c["trust1h"])
     fact_p = d.get("factp", c["trust1p"])
     schema = {"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":d["title"],"description":d["meta"],"image":"https://extendio.es"+(DATA[product].get("poster") or DATA[product]["image"]),"url":url,"isPartOf":{"@type":"WebSite","name":"Extendio","url":"https://extendio.es/"},"about":{"@type":"Thing","name":d["title"],"sameAs":amazon_base}},{"@type":"FAQPage","mainEntity":faq_schema}]}
-    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(d["title"])} | Extendio</title><meta name="description" content="{escape(d["meta"])}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}">{alts}<meta property="og:type" content="product"><meta property="og:title" content="{escape(d["title"])}"><meta property="og:description" content="{escape(d["meta"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://extendio.es{DATA[product].get("poster") or DATA[product]["image"]}"><link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/product-guide.css"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/consent.js?v=20260903" defer></script></head><body>
+    return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(d["title"])} | Extendio</title><meta name="description" content="{escape(d["meta"])}"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="{url}">{alts}<meta property="og:type" content="product"><meta property="og:title" content="{escape(d["title"])}"><meta property="og:description" content="{escape(d["meta"])}"><meta property="og:url" content="{url}"><meta property="og:image" content="https://extendio.es{DATA[product].get("poster") or DATA[product]["image"]}"><link rel="icon" href="/assets/favicon-32.png"><link rel="stylesheet" href="/assets/fonts.css"><link rel="stylesheet" href="/assets/product-guide.css?v=20261228-swabs"><script type="application/ld+json">{json.dumps(schema,ensure_ascii=False)}</script><script src="/assets/consent.js?v=20260903" defer></script></head><body>
 <header class="top"><div class="wrap"><a href="/{lang}/"><img class="logo" src="/assets/logo.png" alt="Extendio"></a><a class="back" href="/{lang}/#produkte">← {c["back"]}</a><nav class="langs" aria-label="Language">{langlinks}</nav></div></header>
-<main><div class="wrap"><div class="crumb"><a href="/{lang}/">{c["home"]}</a> / {escape(d["title"])}</div><section class="hero"><div class="media">{media}</div><div><p class="kicker">{c["kicker"]}</p><h1>{escape(d["title"])}</h1><p class="lead">{escape(d["lead"])}</p><div class="facts">{pills}</div><div class="actions"><a class="btn"{primary_attr} data-cta-position="product_guide_top" href="{primary_url}"{primary_target}>{c["buy"]}</a><a class="btn secondary" href="#details">{c["details"]}</a></div><p class="note">{c["price"]} <strong>{c["market_scope"]}</strong></p>{direct_link}</div></section></div>
+<main>{swab_top}<div class="wrap"><div class="crumb"><a href="/{lang}/">{c["home"]}</a> / {escape(d["title"])}</div><section class="hero"><div class="media">{media}</div><div{retail_id}><p class="kicker">{c["kicker"]}</p><h1>{escape(d["title"])}</h1><p class="lead">{escape(d["lead"])}</p><div class="facts">{pills}</div><div class="actions"><a class="btn"{primary_attr} data-cta-position="product_guide_top" href="{primary_url}"{primary_target}>{c["buy"]}</a><a class="btn secondary" href="#details">{c["details"]}</a></div><p class="note">{c["price"]} <strong>{c["market_scope"]}</strong></p>{direct_link}</div></section></div>
 <section class="section white" id="details"><div class="wrap"><h2>{c["details"]}</h2><div class="grid">{features}</div></div></section>
 {reviews}
 <section class="section"><div class="wrap"><h2>{c["faq"]}</h2>{faqs}</div></section>
 <section class="section trust"><div class="wrap"><h2>{c["trust"]}</h2><div class="grid"><article class="box"><h3>{fact_h}</h3><p>{fact_p}</p></article><article class="box"><h3>{c["trust2h"]}</h3><p>{c["trust2p"]}</p></article><article class="box"><h3>{c["trust3h"]}</h3><p>{c["trust3p"]}</p></article></div></div></section>
-{offer}<section class="final"><h2>{c["finalh"]}</h2><p>{c["finalp"]} {c["market_scope"]}</p><a class="btn"{primary_attr} data-cta-position="product_guide_bottom" href="{primary_url}"{primary_target}>{c["buy"]}</a></section></main>
+{offer}<section class="final"><h2>{c["finalh"]}</h2><p>{c["finalp"]} {c["market_scope"]}</p><a class="btn"{primary_attr} data-cta-position="product_guide_bottom" href="{primary_url}"{primary_target}>{c["buy"]}</a></section>{swab_bottom}</main>
 <footer><div class="wrap foot"><div><img src="/assets/logo.png" alt="Extendio"><p>Extendio · Alicante</p></div><div><p><a href="/{lang}/">{c["home"]}</a><br><a href="/{lang}/#grosshandel">B2B / Wholesale</a></p></div><div class="legal"><a href="/legal.html">{c["legal"]}</a><a href="/privacy.html">{c["privacy"]}</a><a href="/cookies.html">{c["cookies"]}</a><a href="#" data-cookie-settings>{c["settings"]}</a></div></div></footer>
 <script>document.addEventListener('click',function(e){{const a=e.target.closest('[data-buy]');if(a&&window.trackExtendioEvent)window.trackExtendioEvent('amazon_click',{{product_id:a.dataset.buy,marketplace:new URL(a.href).hostname,language:'{lang}',cta_position:a.dataset.ctaPosition,link_url:a.href}})}});if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{{v.removeAttribute('autoplay');v.pause()}});</script></body></html>"""
 
@@ -179,14 +252,16 @@ def unavailable_trolley(lang, title, status):
 </html>
 """
 
-for product in DATA:
-  for lang in ("de","es","en"):
-    out = ROOT / lang / ROUTES[product][lang] / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page(product, lang), encoding="utf-8")
-print(f"Generated {len(DATA) * 3} product guide pages.")
+# Retired trolley pages have their own lifecycle. A regular product build
+# must only touch the five active product guides for each market.
+def generate():
+    for product in DATA:
+        for lang in ("de", "es", "en"):
+            out = ROOT / lang / ROUTES[product][lang] / "index.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(page(product, lang), encoding="utf-8")
+    print(f"Generated {len(DATA) * 3} product guide pages.")
 
-for lang, (route, title, status) in RETIRED_TROLLEY.items():
-    out = ROOT / lang / route / "index.html"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(unavailable_trolley(lang, title, status), encoding="utf-8")
+
+if __name__ == "__main__":
+    generate()

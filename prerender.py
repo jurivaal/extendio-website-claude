@@ -100,6 +100,7 @@ descriptions = {
 og_locales = {'de': 'de_DE', 'es': 'es_ES', 'en': 'en_GB'}
 markets = {'de': 'www.amazon.de', 'es': 'www.amazon.es', 'en': 'www.amazon.de'}
 guide_routes = {
+    'swabsWholesale': {'de': '/de/wattestaebchen-karton/', 'es': '/es/bastoncillos-mayorista/', 'en': '/en/cotton-swabs-wholesale/'},
     'mini': {'de':'/de/mini-entwirrbuerste/','es':'/es/cepillo-mini-desenredante/','en':'/en/mini-detangling-brush/'},
     'large': {'de':'/de/entwirrbuerste-l/','es':'/es/cepillo-desenredante-l/','en':'/en/detangling-brush-l/'},
     'swabs': {'de':'/de/bambus-wattestaebchen/','es':'/es/bastoncillos-bambu/','en':'/en/bamboo-cotton-swabs/'},
@@ -166,14 +167,6 @@ def render_language(lang):
         out = out[:ld_match.start()] + replacement + out[ld_match.end():]
     out = re.sub(r'href="#[^"]*"', lambda m: 'href="/' + lang + '/' + m.group(0)[6:], out)
     if lang == 'de':
-        carton_url = "/de/?product=swabs-de&quantity=1#order-enquiry"
-        swab_guide = out.index('data-guide="swabs"')
-        end_of_guide = out.index('</a>', swab_guide) + len('</a>')
-        carton_link = (
-            f'<a class="guide-link" href="{html.escape(carton_url, quote=True)}">'
-            'Vollen Karton mit 420 Packungen à 200 Stück anfragen</a>'
-        )
-        out = out[:end_of_guide] + '\n          ' + carton_link + out[end_of_guide:]
         carton_offer = out.index('data-order-preset="swabs-de"')
         end_of_offer = out.index('</a>', carton_offer) + len('</a>')
         kleinanzeigen_link = (

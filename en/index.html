@@ -302,6 +302,55 @@
   .wholesale{grid-template-columns:1fr 1fr}.wholesale>div:first-child{grid-column:1/-1}.order-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}.order-form label{display:flex;flex-direction:column;gap:8px;font-size:15px}.order-form label[hidden]{display:none}.order-form input,.order-form select{width:100%;min-width:0;min-height:48px;padding:10px;border:1px solid #b899b5;border-radius:8px;background:#fff;color:#251625;font:inherit;font-size:16px}.order-form p{grid-column:1/-1;margin:0;font-size:14px!important;line-height:1.55}.order-disclaimer{color:#e1cfe1!important}.wholesale-ctas a{min-height:48px}
   @media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.local-grid,.wholesale{grid-template-columns:1fr}}
   @media(max-width:580px){.grid{grid-template-columns:1fr}.local-card{grid-template-columns:74px 1fr;padding:18px;gap:14px}.order-form{grid-template-columns:1fr}.hero-inner{padding-bottom:48px}.local-card h3{font-size:19px}}
+
+  /* German cartons and retail packs have separate destinations. */
+  .swab-offer{background:#fbf7f4;padding:24px;scroll-margin-top:82px}
+  .swab-layout{max-width:1132px;margin:auto;display:grid;grid-template-columns:clamp(146px,16vw,196px) minmax(0,1fr) minmax(340px,1.56fr) minmax(210px,.95fr);align-items:center;gap:clamp(16px,2vw,28px)}
+  .swab-photo{width:100%;height:auto;border-radius:14px}
+  .swab-intro,.swab-rates,.swab-links{min-width:0}
+  .swab-intro p,.swab-links p,.swab-rates p{line-height:1.35}
+  .swab-intro .swab-label{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#793973}
+  .swab-intro h2{font-size:clamp(1.38rem,2.1vw,1.82rem);line-height:1.13;overflow-wrap:anywhere;margin:6px 0 9px}
+  .swab-pickup,.swab-rates p{font-size:.89rem;color:#615063;margin-top:8px}
+  .swab-rates table{border-collapse:collapse;width:100%;line-height:1.25;font-variant-numeric:tabular-nums}
+  .swab-rates :is(th,td){padding:6px 3px;text-align:right;font-size:.98rem}
+  .swab-rates th:first-child{text-align:left;padding-left:0}
+  .swab-rates thead th{padding-top:0;font-size:.85rem;color:#635065;font-weight:500;vertical-align:bottom}
+  .swab-rates tbody tr{border-top:1px solid #e1d3dc}
+  .swab-rates tbody th{font-weight:500}
+  .swab-rates tbody td{white-space:nowrap}
+  .swab-rates tbody td:first-of-type{font-size:1.19rem;font-weight:600;color:#743069}
+  .swab-links{display:grid;gap:9px}
+  .swab-links>a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:47px;border-radius:26px;padding:9px 13px;font-size:1rem;font-weight:500;line-height:1.22;text-decoration:none;border:1px solid #743069;color:#63255c}
+  .swab-links>a:first-child{background:#62215b;border-color:#62215b;color:white}
+  .swab-links>a:hover{background:#391636;color:#fff}
+  .swab-links summary{cursor:pointer;text-align:center;text-decoration:underline;text-underline-offset:3px;padding:5px 0;font-size:.93rem}
+  .swab-links p,.swab-links .guide-link{font-size:.93rem;color:#604560}
+  @media(max-width:1040px){
+    .swab-layout{grid-template-columns:146px 1fr minmax(325px,1.35fr);gap:12px 20px}
+    .swab-links{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 20px}
+    .swab-links>a{padding-inline:22px}
+    .swab-links details[open]{flex-basis:100%}
+  }
+  @media(max-width:780px){
+    .swab-offer{padding:18px 20px}
+    .swab-layout{max-width:560px;grid-template-columns:clamp(88px,24vw,132px) 1fr;gap:16px}
+    .swab-rates,.swab-links{grid-column:1/-1}
+    .swab-links{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+    .swab-links>a{padding:9px 8px}
+    .swab-links details{grid-column:1/-1}
+    .swab-intro h2{font-size:1.37rem}
+    .swab-intro .swab-label{font-size:.71rem}
+    .swab-intro p{font-size:.93rem}
+    .swab-pickup{font-size:.84rem!important}
+  }
+  @media(max-width:390px){
+    .swab-offer{padding:16px 14px}
+    .swab-layout{gap:12px}
+    .swab-rates tbody td:first-of-type{font-size:1.05rem}
+    .swab-rates :is(th,td),.swab-links>a{font-size:.9rem}
+    .swab-rates thead th{font-size:.79rem}
+  }
 </style>
 </head>
 <body>
@@ -326,7 +375,38 @@
 </header>
 
 <main id="main">
-<div class="hero" id="top">
+<section class="swab-offer" id="top" aria-labelledby="swab-offer-title">
+  <div class="swab-layout">
+    <img src="assets/carton-de-420-open-20261118-1280.jpg" srcset="assets/carton-de-420-open-20261118-640.jpg 640w, assets/carton-de-420-open-20261118-1280.jpg 1280w" sizes="(max-width: 780px) 132px, 196px" width="1280" height="960" alt="Open transport carton with EXTENDIO packs of 200 swabs" data-i18n-alt="alt_swabs_de_carton" fetchpriority="high" decoding="async" class="swab-photo">
+    <div class="swab-intro">
+      <p class="swab-label" data-i18n="bulk_kicker">Wholesale · Germany only</p>
+      <h2 id="swab-offer-title" data-i18n="swabs_de_heading">Bamboo cotton swabs</h2>
+      <p data-i18n="bulk_pack">420 packs of 200 swabs per carton</p>
+      <p class="swab-pickup" data-i18n="bulk_pickup">Collection by arrangement in 22415 Hamburg.</p>
+    </div>
+    <div class="swab-rates">
+      <table aria-labelledby="swab-offer-title">
+        <thead><tr><th scope="col" data-i18n="bulk_lots">Cartons</th><th scope="col" data-i18n="bulk_net">Net per pack</th><th scope="col" data-i18n="bulk_gross">Total incl. VAT</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="bulk_one">1</th><td data-i18n="bulk_rate1">≈ €0.4382</td><td data-i18n="bulk_total1">€219.00 for 1</td></tr>
+          <tr><th scope="row" data-i18n="bulk_five">5+</th><td data-i18n="bulk_rate5">€0.42</td><td data-i18n="bulk_total5">€1,049.58 for 5</td></tr>
+          <tr><th scope="row" data-i18n="bulk_ten">10+</th><td data-i18n="bulk_rate10">€0.37</td><td data-i18n="bulk_total10">€1,849.26 for 10</td></tr>
+        </tbody>
+      </table>
+      <p data-i18n="bulk_note">One carton costs €184.03 net. Add 19% German VAT and shipping to net prices.</p>
+    </div>
+    <div class="swab-links">
+      <a data-guide="swabsWholesale" href="/en/cotton-swabs-wholesale/" data-i18n="bulk_trade">Wholesale · 420 × 200</a>
+      <a data-guide="swabs" href="/en/bamboo-cotton-swabs/" data-i18n="bulk_retail">Retail · 6 × 200</a>
+      <details>
+        <summary data-i18n="bulk_more">Shipping and collection</summary>
+        <p data-i18n="local_swabs_de">We ship within Germany only. Shipping depends on weight and postcode. We confirm quantities, packaging, shipping costs and the handover date before payment.</p>
+        <a class="guide-link" href="/en/#order-enquiry" data-order-preset="swabs-de" data-i18n="swabs_de_cta">Enquire about quantities</a>
+      </details>
+    </div>
+  </div>
+</section>
+<div class="hero">
   <div class="hero-inner">
     <div>
       <p class="kicker" data-i18n="hero_kicker">Hair accessories · Alicante</p>
@@ -427,6 +507,7 @@
           <div class="price-row"><span class="price-note" data-i18n="price_note">Price on Amazon</span></div>
           <a class="btn" data-buy="swabs" data-cta-position="product_card" href="https://www.amazon.de/dp/B0FZM98G9B" target="_blank" rel="noopener"><span data-i18n="cta_buy">Buy on Amazon</span></a>
           <a class="guide-link" data-guide="swabs" href="/en/bamboo-cotton-swabs/" data-i18n="cta_details">Details &amp; customer experiences</a>
+          <a class="guide-link" data-guide="swabsWholesale" href="/en/cotton-swabs-wholesale/" data-i18n="bulk_guide">Wholesale in Germany · 420 × 200</a>
         </div>
       </div>
 
@@ -467,7 +548,7 @@
 
 <section class="local-offers" id="stock-status"><div class="wrap"><p class="kicker">ES / DE</p><h2 data-i18n="direct_h">Direct from Extendio</h2><p class="section-lead" data-i18n="direct_p">Full cartons of 240 cotton-swab packs from our Spanish stock. Collection by arrangement or shipping after packaging and cost are confirmed. Availability and handover date are confirmed before payment.</p><div class="local-grid">
 <article class="local-card"><img src="assets/wattestaebchen.jpg" alt="Extendio cotton swab box" loading="lazy"><div><h3 data-i18n="local_swabs">240 cotton swab boxes × 200 pieces</h3><p data-i18n="local_swabs_desc">€100 including VAT per full carton of 240 packs of 200 cotton swabs. Spanish stock: three full cartons. Collection by arrangement or shipping after packaging and cost are confirmed. Quantity and handover date are confirmed before payment.</p><a class="guide-link" href="https://es.wallapop.com/item/caja-b2b-240200-bastoncillos-de-bambu-1298042053" target="_blank" rel="noopener" data-i18n="local_cta">View listing and availability</a></div></article>
-</div><img src="assets/carton-de-420-open-20261118-1280.jpg" srcset="assets/carton-de-420-open-20261118-640.jpg 640w, assets/carton-de-420-open-20261118-1280.jpg 1280w" sizes="(max-width: 680px) calc(100vw - 40px), 640px" width="1280" height="960" alt="Open transport carton with EXTENDIO packs of 200 swabs" data-i18n-alt="alt_swabs_de_carton" loading="lazy" decoding="async" style="display:block;width:min(100%,640px);height:auto;margin:28px 0 18px;border-radius:12px"><h3 data-i18n="swabs_de_heading">Germany: carton of 420 packs × 200 pieces</h3><p data-i18n="local_swabs_de">€219 including 19% German VAT per full carton of 420 packs of 200 cotton swabs. Collection by arrangement in Hamburg (22415). Shipping within Germany only, charged separately by parcel weight and postcode. We confirm available quantity, packaging, shipping cost and handover date before payment.</p><a class="guide-link" href="/en/#order-enquiry" data-order-preset="swabs-de" data-i18n="swabs_de_cta">Enquire about a 420-pack carton for €219</a></div></section>
+</div></div></section>
 <section class="facts">
   <div class="wrap">
     <p class="kicker" data-i18n="facts_kicker">How to order</p>
@@ -684,6 +765,7 @@ const ATTRIBUTION_ES = {
 };
 const ATTRIBUTION = {de:ATTRIBUTION_DE, es:ATTRIBUTION_ES, en:ATTRIBUTION_DE};
 const GUIDE_ROUTES = {
+  swabsWholesale:{de:'/de/wattestaebchen-karton/',es:'/es/bastoncillos-mayorista/',en:'/en/cotton-swabs-wholesale/'},
   mini:{de:'/de/mini-entwirrbuerste/',es:'/es/cepillo-mini-desenredante/',en:'/en/mini-detangling-brush/'},
   large:{de:'/de/entwirrbuerste-l/',es:'/es/cepillo-desenredante-l/',en:'/en/detangling-brush-l/'},
   swabs:{de:'/de/bambus-wattestaebchen/',es:'/es/bastoncillos-bambu/',en:'/en/bamboo-cotton-swabs/'},
@@ -696,12 +778,32 @@ const GUIDE_ROUTES = {
 
 const I18N = {
 de:{
+  bulk_kicker:'Großhandel · Nur Deutschland',
+  bulk_pack:'420 Packungen à 200 Stück pro Karton',
+  bulk_pickup:'Abholung nach Absprache in 22415 Hamburg.',
+  bulk_lots:'Kartons',
+  bulk_net:'Netto je Packung',
+  bulk_gross:'Gesamt inkl. MwSt.',
+  bulk_one:'1',
+  bulk_five:'ab 5',
+  bulk_ten:'ab 10',
+  bulk_rate1:'≈ 0,4382 €',
+  bulk_rate5:'0,42 €',
+  bulk_rate10:'0,37 €',
+  bulk_total1:'219,00 € für 1',
+  bulk_total5:'1.049,58 € für 5',
+  bulk_total10:'1.849,26 € für 10',
+  bulk_note:'1 Karton kostet 184,03 € netto. Auf Nettopreise kommen 19 % MwSt. und Versand.',
+  bulk_trade:'Großhandel · 420 × 200',
+  bulk_retail:'Einzelkauf · 6 × 200',
+  bulk_more:'Versand und Abholung',
+  bulk_guide:'Großhandel in Deutschland · 420 × 200',
   alt_swabs_de_carton:'Geöffneter Transportkarton mit EXTENDIO 200er-Packungen',
   p_swabs_de:'Deutscher Bestand — volle Kartons à 420 Packungen × 200',
   order_unit_swabs_de:'volle Kartons à 420 Packungen mit je 200 Wattestäbchen',
-  local_swabs_de:'219 € inkl. 19 % MwSt. pro vollem Karton mit 420 Packungen à 200 Wattestäbchen. Abholung nach Vereinbarung in 22415 Hamburg. Versand nur innerhalb Deutschlands, zusätzlich nach Paketgewicht und Postleitzahl. Verfügbare Menge, Verpackung, Versandkosten und Übergabetermin bestätigen wir vor der Zahlung.',
-  swabs_de_cta:'420er-Karton für 219 € anfragen',
-  swabs_de_heading:'Deutschland: Karton mit 420 Packungen × 200 Stück',
+  local_swabs_de:'Versand nur innerhalb Deutschlands. Die Kosten hängen von Gewicht und Postleitzahl ab. Vor der Zahlung bestätigen wir Menge, Verpackung, Versandkosten und Übergabetermin.',
+  swabs_de_cta:'Menge direkt anfragen',
+  swabs_de_heading:'Bambus-Wattestäbchen',
   swabs_de_country:'Dieser deutsche Bestand ist nur für Lieferungen innerhalb Deutschlands vorgesehen. Bitte Deutschland als Lieferland wählen.',
   p_swabs_pack:'Wattestäbchen — Vorratspack 6 × 200 Stück',
   p_clips_bulk:'Einzelne Haarklammern — Sortiment nach Vereinbarung',
@@ -819,12 +921,32 @@ de:{
   alt_clips2:'Extendio Haarklammer-Set 2 — vier Claw Clips in Mint, Lavendel und Beige',
 },
 es:{
+  bulk_kicker:'Mayoristas · Solo Alemania',
+  bulk_pack:'420 envases de 200 unidades por caja',
+  bulk_pickup:'Recogida con cita previa en 22415 Hamburgo.',
+  bulk_lots:'Cajas',
+  bulk_net:'Neto por envase',
+  bulk_gross:'Total con IVA',
+  bulk_one:'1',
+  bulk_five:'desde 5',
+  bulk_ten:'desde 10',
+  bulk_rate1:'≈ 0,4382 €',
+  bulk_rate5:'0,42 €',
+  bulk_rate10:'0,37 €',
+  bulk_total1:'219,00 € por 1',
+  bulk_total5:'1.049,58 € por 5',
+  bulk_total10:'1.849,26 € por 10',
+  bulk_note:'Una caja cuesta 184,03 € netos. A los precios netos se suman el 19 % de IVA alemán y el envío.',
+  bulk_trade:'Al por mayor · 420 × 200',
+  bulk_retail:'Al por menor · 6 × 200',
+  bulk_more:'Envío y recogida',
+  bulk_guide:'Venta al por mayor en Alemania · 420 × 200',
   alt_swabs_de_carton:'Caja de transporte abierta con envases EXTENDIO de 200 unidades',
   p_swabs_de:'Existencias en Alemania — cajas completas de 420 envases × 200',
   order_unit_swabs_de:'cajas completas de 420 envases de 200 bastoncillos',
-  local_swabs_de:'219 € con IVA alemán del 19 % por caja completa de 420 envases de 200 bastoncillos. Recogida con cita previa en Hamburgo (22415). Envío solo dentro de Alemania, aparte según peso del paquete y código postal. Confirmamos cantidad disponible, embalaje, transporte y fecha de entrega antes del pago.',
-  swabs_de_cta:'Consultar caja de 420 envases por 219 €',
-  swabs_de_heading:'Alemania: caja de 420 envases × 200 unidades',
+  local_swabs_de:'Enviamos solo dentro de Alemania. El coste depende del peso y del código postal. Antes del pago confirmamos la cantidad, el embalaje, los gastos de envío y la fecha de entrega.',
+  swabs_de_cta:'Consultar cantidad',
+  swabs_de_heading:'Bastoncillos de bambú',
   swabs_de_country:'Esta partida alemana solo se ofrece para entrega dentro de Alemania. Selecciona Alemania como país de entrega.',
   p_swabs_pack:'Bastoncillos — pack de 6 cajas × 200 uds.',
   p_clips_bulk:'Pinzas sueltas — surtido a confirmar',
@@ -942,12 +1064,32 @@ es:{
   alt_clips2:'Set de pinzas Extendio 2 — cuatro claw clips en menta, lavanda y beige',
 },
 en:{
+  bulk_kicker:'Wholesale · Germany only',
+  bulk_pack:'420 packs of 200 swabs per carton',
+  bulk_pickup:'Collection by arrangement in 22415 Hamburg.',
+  bulk_lots:'Cartons',
+  bulk_net:'Net per pack',
+  bulk_gross:'Total incl. VAT',
+  bulk_one:'1',
+  bulk_five:'5+',
+  bulk_ten:'10+',
+  bulk_rate1:'≈ €0.4382',
+  bulk_rate5:'€0.42',
+  bulk_rate10:'€0.37',
+  bulk_total1:'€219.00 for 1',
+  bulk_total5:'€1,049.58 for 5',
+  bulk_total10:'€1,849.26 for 10',
+  bulk_note:'One carton costs €184.03 net. Add 19% German VAT and shipping to net prices.',
+  bulk_trade:'Wholesale · 420 × 200',
+  bulk_retail:'Retail · 6 × 200',
+  bulk_more:'Shipping and collection',
+  bulk_guide:'Wholesale in Germany · 420 × 200',
   alt_swabs_de_carton:'Open transport carton with EXTENDIO packs of 200 swabs',
   p_swabs_de:'German stock — full cartons of 420 packs × 200',
   order_unit_swabs_de:'full cartons of 420 packs of 200 cotton swabs',
-  local_swabs_de:'€219 including 19% German VAT per full carton of 420 packs of 200 cotton swabs. Collection by arrangement in Hamburg (22415). Shipping within Germany only, charged separately by parcel weight and postcode. We confirm available quantity, packaging, shipping cost and handover date before payment.',
-  swabs_de_cta:'Enquire about a 420-pack carton for €219',
-  swabs_de_heading:'Germany: carton of 420 packs × 200 pieces',
+  local_swabs_de:'We ship within Germany only. Shipping depends on weight and postcode. We confirm quantities, packaging, shipping costs and the handover date before payment.',
+  swabs_de_cta:'Enquire about quantities',
+  swabs_de_heading:'Bamboo cotton swabs',
   swabs_de_country:'This German stock is offered for delivery within Germany only. Please select Germany as the delivery country.',
   p_swabs_pack:'Cotton swabs — pack of 6 boxes × 200 pieces',
   p_clips_bulk:'Individual claw clips — assortment to confirm',
@@ -1248,7 +1390,7 @@ setLang(initial);
   document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
 })();
 </script>
-<script src="assets/direct-order.js?v=20261209-inventory"></script>
+<script src="assets/direct-order.js?v=20261228-b2b"></script>
 <script src="assets/consent.js?v=20260903c"></script>
 </body>
 </html>

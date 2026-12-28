@@ -33,9 +33,31 @@
     const money = value => value.toLocaleString(document.documentElement.lang, {minimumFractionDigits:2, maximumFractionDigits:2});
     if (product.value === 'swabs-de') {
       if (country.value !== localDeliveryCountries['swabs-de']) return t.swabs_de_country;
-      if (!Number.isInteger(quantity) || quantity < 2 || quantity > 99999) return t.local_swabs_de;
-      const subtotal = t.order_carton_subtotal.replace('{gross}', money(219 * quantity));
-      return subtotal + ' ' + t.local_swabs_de;
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99999) return t.local_swabs_de;
+      const lang = document.documentElement.lang;
+      const rate = quantity >= 10 ? 37 : quantity >= 5 ? 42 : 0;
+      const packs = 420 * quantity;
+      // Rounded once on the entire invoice. Small lots keep the approved gross price.
+      const net = rate ? packs * rate : Math.round(21900 * quantity * 100 / 119);
+      const gross = rate ? Math.round(net * 119 / 100) : 21900 * quantity;
+      const eur = cents => (cents / 100).toLocaleString(lang === 'en' ? 'en-IE' : 'de-DE',
+        { currency: 'EUR', style: 'currency' });
+      const termsByLang = {
+        de: [packs + ' Packungen à 200 Stück', 'netto je Packung', 'netto', 'MwSt.', 'inkl. MwSt.',
+          'Zzgl. Versandkosten. Abholung in 22415 Hamburg nach Vereinbarung. Weiterverkauf nur in Deutschland. Menge, Gesamtpreis und Termin bestätigen wir vor Zahlung. Zahlungseingang vor Übergabe.',
+          '10 Kartons kosten insgesamt 39,98 € weniger als 9.'],
+        es: [packs + ' envases de 200 unidades', 'sin IVA por envase', 'sin IVA', 'IVA', 'con IVA',
+          'Envío aparte. Recogida con cita previa en 22415 Hamburgo. Reventa solo en Alemania. Confirmamos cantidad, importe total y fecha antes del pago. Entrega tras recibir el pago.',
+          '10 cajas cuestan en total 39,98 € menos que 9.'],
+        en: [packs + ' packs of 200 swabs', 'net per pack', 'net', 'VAT', 'incl. VAT',
+          'Shipping extra. Collection by arrangement in 22415 Hamburg. Resale in Germany only. We confirm quantities, final price and timing before payment. Funds must be received before handover.',
+          '10 cartons cost €39.98 less in total than 9.']
+      };
+      const a = termsByLang[lang] || termsByLang.de;
+      const unitRate = rate ? eur(rate) : (lang === 'en' ? '≈ €0.4382' : '≈ 0,4382 €');
+      return a[0] + ' · ' + unitRate + ' ' + a[1] + ' · ' + eur(net) + ' ' + a[2] +
+        ' + ' + eur(gross - net) + ' ' + a[3] + ' (19 %) = ' + eur(gross) + ' ' + a[4] + '. ' +
+        (quantity === 9 ? a[6] + ' ' : '') + a[5];
     }
     const brush = ['mini', 'large'].includes(product.value);
     if (brush && quantity === 10 && country.value === 'ES') return t.brush_ten_price;
@@ -60,6 +82,7 @@
     cartonReceipt.options[2].textContent = t.order_carton_shipping;
     cartonReceiptField.hidden = cartonReceipt.disabled = !showReceipt;
     postcodeField.hidden = postcode.disabled = showReceipt && cartonReceipt.value === 'pickup';
+    postcode.pattern = showReceipt ? '(?!00)[0-9]{5}' : '[0-9]{5}';
     postcode.required = showReceipt && cartonReceipt.value === 'shipping';
     postcodeLabel.textContent = postcode.required ? t.order_postcode_required : t.order_postcode;
     unit.textContent = t[unitKey()];
@@ -85,7 +108,7 @@
       'clips-bulk': t.order_clips
     };
     const lotUnit = lotUnits[product.value];
-    const choices = product.value === 'clips-bulk' ? [24, 100] : [1, 2, 3];
+    const choices = product.value === 'clips-bulk' ? [24, 100] : product.value === 'swabs-de' ? [1, 5, 10] : [1, 2, 3];
     if (lotUnit) {
       const label = document.createElement('span');
       label.textContent = t.order_choose_lot;
@@ -138,6 +161,9 @@
     refresh({ preserveSection: true });
   });
   country.addEventListener('change', () => { countryChosen = true; refresh(); });
+  product.addEventListener('input', () => {
+    if (product.value === 'swabs-de') { country.value = 'DE'; countryChosen = true; }
+  });
   form.addEventListener('input', refresh);
   form.addEventListener('change', refresh);
   document.addEventListener('extendio-language', e => { defaults(e.detail); refresh(); });
