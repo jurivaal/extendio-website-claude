@@ -68,6 +68,7 @@ main{padding:34px 0 25px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp
 <noscript><p>Para elegir los colores, activa JavaScript o <a href="/es/#order-enquiry">escríbenos desde nuestra página de contacto</a>.</p></noscript>
 <div id="controls" hidden>
 <div class="toggle" role="group" aria-label="Elige el formato"><button id="solo" aria-pressed="false">1 cepillo · 8,99 €</button><button id="duo" aria-pressed="true">2 cepillos · 14,99 €</button></div>
+<p id="saving" class="accent" style="margin:8px 0 0;font:600 14px/1.35 J,Arial,sans-serif" aria-live="polite">Con el dúo ahorras 2,99 € frente a dos cepillos por separado.</p>
 <div class="pick">
 <div class="row"><div><strong id="label1">Primer cepillo</strong><p class="size" id="name1">Lila</p></div><div class="colors" id="choice1" role="group" aria-labelledby="label1"></div></div>
 <div class="row" id="row2"><div><strong id="label2">Segundo cepillo</strong><p class="size" id="name2">Azul</p></div><div class="colors" id="choice2" role="group" aria-labelledby="label2"></div></div>
@@ -145,6 +146,7 @@ function refresh(){
 }
 function choosePair(isPair){
   pair=isPair;
+  byId('saving').textContent=pair?'Con el dúo ahorras 2,99 € frente a dos cepillos por separado.':'Añade el segundo cepillo por solo 6,00 € más.';
   byId('art').classList.toggle('single',!pair);
   for(const id of ['Rimg','row2','secondsize']) byId(id).hidden=!pair;
   byId('solo').setAttribute('aria-pressed',String(!pair));

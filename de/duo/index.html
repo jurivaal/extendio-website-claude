@@ -40,6 +40,7 @@ main{padding:34px 0 25px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp
 <noscript><p>Aktiviere JavaScript für die Farbauswahl oder <a href="mailto:extendio.es@gmail.com">frag uns per E-Mail</a>. Versand nur innerhalb Deutschlands.</p></noscript>
 <div id="controls" hidden>
 <div class="toggle" role="group" aria-label="Anzahl der Mini-Bürsten"><button id="solo" aria-pressed="false">1 Mini · 8,99 €</button><button id="duo" aria-pressed="true">2 Minis · 14,99 €</button></div>
+<p id="saving" class="accent" style="margin:8px 0 0;font:600 14px/1.35 J,Arial,sans-serif" aria-live="polite">Im Duo sparst du 2,99 € gegenüber zwei einzelnen Minis.</p>
 <div class="pick">
 <div class="row"><div><strong id="label1">Erste Mini</strong><p class="size" id="name1">Lila</p></div><div class="colors" id="choice1" role="group" aria-labelledby="label1"></div></div>
 <div class="row" id="row2"><div><strong id="label2">Zweite Mini</strong><p class="size" id="name2">Blau</p></div><div class="colors" id="choice2" role="group" aria-labelledby="label2"></div></div>
@@ -89,6 +90,7 @@ for(const i of [0,1]){
 }
 function choosePair(isPair){
   pair=isPair;
+  byId('saving').textContent=pair?'Im Duo sparst du 2,99 € gegenüber zwei einzelnen Minis.':'Die zweite Mini kostet im Duo nur 6,00 € zusätzlich.';
   byId('art').classList.toggle('single',!pair);
   for(const id of ['Rimg','row2','secondsize']) byId(id).hidden=!pair;
   byId('solo').setAttribute('aria-pressed',String(!pair));
