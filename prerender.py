@@ -174,7 +174,7 @@ def render_language(lang):
         end_of_offer = out.index('</a>', carton_offer) + len('</a>')
         kleinanzeigen_link = (
             '<a class="guide-link" href="https://www.kleinanzeigen.de/s-anzeige/'
-            'extendio-bambus-wattestaebchen-400-packungen-200-stueck/3559415314-224-9488" '
+            'extendio-bambus-wattestaebchen-420-x-200-stueck-grosshandel-b2b/3609804824-224-9488" '
             'target="_blank" rel="noopener">Anzeige auf Kleinanzeigen ansehen</a>'
         )
         out = out[:end_of_offer] + kleinanzeigen_link + out[end_of_offer:]
