@@ -307,6 +307,18 @@
   .swab-offer{background:#fbf7f4;padding:24px;scroll-margin-top:82px}
   .swab-layout{max-width:1132px;margin:auto;display:grid;grid-template-columns:clamp(146px,16vw,196px) minmax(0,1fr) minmax(340px,1.56fr) minmax(210px,.95fr);align-items:center;gap:clamp(16px,2vw,28px)}
   .swab-photo{width:100%;height:auto;border-radius:14px}
+  .carton-thumbs{display:flex;justify-content:center;gap:7px;margin-top:8px}
+  .carton-thumbs a{position:relative;display:block;cursor:zoom-in;border-radius:8px;min-width:0;width:min(46px,calc((100% - 7px)/2));outline-offset:3px}
+  .carton-thumbs a:is(:hover,:focus-visible){outline:2px solid #793973}
+  .carton-thumbs img{width:100%;height:auto;border-radius:inherit}
+  .carton-thumbs svg{position:absolute;bottom:3px;right:3px;background:#301330cb;color:white;padding:3px;border-radius:50%}
+  .carton-lightbox:not([open]){display:none}
+  .carton-lightbox{padding:0;border:0;border-radius:14px;background:#201322;color:#fff;margin:auto;max-width:94vw;max-height:94vh;max-height:94dvh}
+  .carton-lightbox::backdrop{background:rgba(22,10,26,.76)}
+  .carton-lightbox img{display:block;width:min(94vw,64vh,1200px);width:min(94vw,64dvh,1200px);height:auto;object-fit:contain}
+  .carton-lightbox button{display:block;margin-left:auto;border:0;color:inherit;background:transparent;padding:10px 18px;font:500 16px/1.5 'Jost',sans-serif;cursor:pointer}
+  .carton-lightbox button:focus-visible{outline:2px solid white;outline-offset:-4px}
+
   .swab-intro,.swab-rates,.swab-links{min-width:0}
   .swab-intro p,.swab-links p,.swab-rates p{line-height:1.35}
   .swab-intro .swab-label{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:#793973}
@@ -377,7 +389,13 @@
 <main id="main">
 <section class="swab-offer" id="top" aria-labelledby="swab-offer-title">
   <div class="swab-layout">
-    <img src="assets/carton-de-420-open-20261118-1280.jpg" srcset="assets/carton-de-420-open-20261118-640.jpg 640w, assets/carton-de-420-open-20261118-1280.jpg 1280w" sizes="(max-width: 780px) 132px, 196px" width="1280" height="960" alt="Caja de transporte abierta con envases EXTENDIO de 200 unidades" data-i18n-alt="alt_swabs_de_carton" fetchpriority="high" decoding="async" class="swab-photo">
+    <div class="carton-gallery">
+      <img src="assets/carton-de-420-open-20261118-1280.jpg" srcset="assets/carton-de-420-open-20261118-640.jpg 640w, assets/carton-de-420-open-20261118-1280.jpg 1280w" sizes="(max-width: 780px) 132px, 196px" width="1280" height="960" alt="Caja de transporte abierta con envases EXTENDIO de 200 unidades" data-i18n-alt="alt_swabs_de_carton" fetchpriority="high" decoding="async" class="swab-photo">
+      <div class="carton-thumbs">
+        <a href="/assets/carton-de-420-2851.webp"><img src="/assets/carton-de-420-2851-sm.webp" width="300" height="400" alt="Cajas cerradas de EXTENDIO vistas de frente" data-i18n-alt="alt_carton_2851" decoding="async"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4M6.5 4.5v4"/></svg></a>
+        <a href="/assets/carton-de-420-2852.webp"><img src="/assets/carton-de-420-2852-sm.webp" width="300" height="400" alt="Fila izquierda de cajas cerradas de EXTENDIO" data-i18n-alt="alt_carton_2852" decoding="async"><svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l4.5 4.5M4.5 6.5h4M6.5 4.5v4"/></svg></a>
+      </div>
+    </div>
     <div class="swab-intro">
       <p class="swab-label" data-i18n="bulk_kicker">Mayoristas · Solo Alemania</p>
       <h2 id="swab-offer-title" data-i18n="swabs_de_heading">Bastoncillos de bambú</h2>
@@ -732,6 +750,7 @@
   </div>
 </footer>
 
+<dialog class="carton-lightbox" id="carton-lightbox"><button type="button" data-i18n="carton_close">Cerrar</button></dialog>
 <script>
 /* ---------- Amazon-Routing: Sprache → Marktplatz ---------- */
 const MARKETPLACE = { de:'https://www.amazon.de/dp/', es:'https://www.amazon.es/dp/', en:'https://www.amazon.de/dp/' };
@@ -816,6 +835,9 @@ de:{
   bulk_retail:'Einzelkauf · 6 × 200',
   bulk_more:'Versand und Abholung',
   bulk_guide:'Großhandel in Deutschland · 420 × 200',
+  alt_carton_2851:'Geschlossene EXTENDIO-Kartons von vorn',
+  alt_carton_2852:'Linke Reihe der geschlossenen EXTENDIO-Kartons',
+  carton_close:'Schließen',
   alt_swabs_de_carton:'Geöffneter Transportkarton mit EXTENDIO 200er-Packungen',
   p_swabs_de:'Deutscher Bestand — volle Kartons à 420 Packungen × 200',
   order_unit_swabs_de:'volle Kartons à 420 Packungen mit je 200 Wattestäbchen',
@@ -959,6 +981,9 @@ es:{
   bulk_retail:'Al por menor · 6 × 200',
   bulk_more:'Envío y recogida',
   bulk_guide:'Venta al por mayor en Alemania · 420 × 200',
+  alt_carton_2851:'Cajas cerradas de EXTENDIO vistas de frente',
+  alt_carton_2852:'Fila izquierda de cajas cerradas de EXTENDIO',
+  carton_close:'Cerrar',
   alt_swabs_de_carton:'Caja de transporte abierta con envases EXTENDIO de 200 unidades',
   p_swabs_de:'Existencias en Alemania — cajas completas de 420 envases × 200',
   order_unit_swabs_de:'cajas completas de 420 envases de 200 bastoncillos',
@@ -1102,6 +1127,9 @@ en:{
   bulk_retail:'Retail · 6 × 200',
   bulk_more:'Shipping and collection',
   bulk_guide:'Wholesale in Germany · 420 × 200',
+  alt_carton_2851:'Front view of the closed EXTENDIO cartons',
+  alt_carton_2852:'Left row of closed EXTENDIO cartons',
+  carton_close:'Close',
   alt_swabs_de_carton:'Open transport carton with EXTENDIO packs of 200 swabs',
   p_swabs_de:'German stock — full cartons of 420 packs × 200',
   order_unit_swabs_de:'full cartons of 420 packs of 200 cotton swabs',
@@ -1410,5 +1438,28 @@ setLang(initial);
 </script>
 <script src="assets/direct-order.js?v=20261228-b2b"></script>
 <script src="assets/consent.js?v=20260903c"></script>
+<script>
+(() => {
+  const box = document.getElementById('carton-lightbox');
+  if (!box || typeof box.showModal !== 'function') return;
+  const close = box.querySelector('button');
+  document.querySelectorAll('.carton-thumbs a').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const photo = new Image(1200,1600);
+      photo.alt = link.querySelector('img').alt;
+      box.setAttribute('aria-label', photo.alt);
+      box.replaceChildren(close, photo);
+      photo.src = link.href;
+      box.showModal();
+      event.preventDefault();
+    });
+  });
+  close.addEventListener('click', () => box.close());
+  box.addEventListener('click', event => { if (event.target === box) box.close(); });
+  box.addEventListener('close', () => box.replaceChildren(close));
+})();
+</script>
 </body>
 </html>

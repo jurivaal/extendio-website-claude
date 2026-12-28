@@ -38,10 +38,30 @@ main{padding:34px 0 25px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp
 .retail{display:inline-block;padding:13px 0;color:#63375e;text-underline-offset:4px}.choose>button{display:grid;grid-template-columns:1fr auto;gap:6px 12px}.choose .grossline{font-size:15px;color:var(--ink);grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:3px 8px;flex-wrap:wrap;border-top:1px solid var(--fine);padding-top:6px}.grossline span:first-child{font-weight:500}.copy h1{font-size:clamp(34px,3.8vw,52px);line-height:1.13}.copy,main>*{min-width:0}#lot{position:sticky;top:15px;align-self:start;margin-top:12px}#lot img{max-height:70vh;object-fit:contain;background:#f8f2f0}.copy .caps{letter-spacing:.13em}#lot figcaption{flex-wrap:wrap;gap:4px}.copy{overflow-wrap:anywhere}.cta:focus-visible{outline:3px solid #9966c2;outline-offset:3px}
 @media(max-width:750px){#lot{position:static;margin-top:0}#lot img{max-height:31vh}#lot figcaption{margin-bottom:0}main{gap:14px}.copy h1{font-size:clamp(31px,8.4vw,40px)}.choose .grossline{font-size:14px}.copy .caps{letter-spacing:.08em}.retail{padding:9px 0}.delivery .toggle button{font-size:15px;padding-inline:5px}}
 @media(max-width:385px){.choose>button{column-gap:5px;font-size:16px}.choose .grossline{font-size:13px}.wrap{padding:0 12px}.langs a{min-width:39px}.copy h1{font-size:30px}}
-.volume{font-size:17px;font-weight:600;margin:16px 0 10px}.volume input{background:#fff;text-align:center;border-radius:10px;height:44px;width:98px;padding:5px;border:1px solid #aa8da5;font-size:18px}#volumeError{color:#912641;font-size:16px}#remark{padding:10px 12px;border-radius:12px;background:#f6edf7}#net,#gross,#vat{white-space:nowrap}#summary>.row{flex-wrap:wrap;gap:4px 8px}#summary>.row>span:last-child,#gross{margin-left:auto}#selected{margin-left:0}</style></head>
+.volume{font-size:17px;font-weight:600;margin:16px 0 10px}.volume input{background:#fff;text-align:center;border-radius:10px;height:44px;width:98px;padding:5px;border:1px solid #aa8da5;font-size:18px}#volumeError{color:#912641;font-size:16px}#remark{padding:10px 12px;border-radius:12px;background:#f6edf7}#net,#gross,#vat{white-space:nowrap}#summary>.row{flex-wrap:wrap;gap:4px 8px}#summary>.row>span:last-child,#gross{margin-left:auto}#selected{margin-left:0}
+#lot .photos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.65vw,9px);margin:10px 0}
+#lot .photos a{display:grid;aspect-ratio:1;border-radius:9px;overflow:hidden;background:#eee3da}
+#lot .photos img{height:100%;width:100%;border-radius:0;object-fit:cover}
+#lot a.zoom{display:block;position:relative;border-radius:16px}
+#lot .zoom,#lot .photos a{cursor:zoom-in;outline-offset:3px}
+#lot .zoom:hover,#lot .photos a:hover{outline:2px solid #844379}
+#lot .zoom span{position:absolute;right:9px;bottom:9px;display:flex;align-items:center;gap:6px;border-radius:16px;background:#231423de;color:white;padding:6px 12px;font-size:14px}
+#lot .zoom svg{height:16px;width:16px}
+#lot .zoom:focus-visible,#lot .photos a:focus-visible{outline:3px solid #682855}
+#photoDialog{color:#fff;background:#211c21;border:0;padding:0;max-width:96vw;max-height:96dvh;width:fit-content;border-radius:16px}
+#photoDialog::backdrop{background:#1b101cda}
+#photoDialog img{display:block;max-height:calc(94vh - 122px);max-height:calc(94dvh - 122px);max-width:95vw;object-fit:contain;margin:auto}
+#photoDialog .row{padding:7px 12px;gap:6px}
+#photoDialog button{color:white;background:#483947;min-width:44px;min-height:44px;border-radius:50%;font-size:23px}
+#photoDialog p{font-size:15px;margin:6px;text-align:center;max-width:52ch}
+#photoDialog .x{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;font-size:15px}
+body:has(#photoDialog[open]){overflow:hidden}
+@media(min-width:751px){#lot .zoom img{max-height:54vh}}
+@media(max-width:750px){#lot .photos{max-width:420px;gap:6px;margin:9px auto}#lot .zoom span{font-size:13px}}
+</style></head>
 <body><div class="wrap">
 <header class="row"><a class="logo" href="/de/">Extend<i>io</i></a><nav class="langs" aria-label="Sprache"><a lang="de" hreflang="de" href="/de/wattestaebchen-karton/" aria-current="page">DE</a><a lang="es" hreflang="es" href="/es/bastoncillos-mayorista/" >ES</a><a lang="en" hreflang="en" href="/en/cotton-swabs-wholesale/" >EN</a></nav></header>
-<main><figure id="lot"><img src="/assets/carton-de-420-open-20261118-1280.jpg" alt="Offener Extendio Karton mit Wattestäbchen"><figcaption><span>420 Packungen je Karton</span>200 Stück je Packung</figcaption>
+<main><figure id="lot"><a class="zoom" href="/assets/carton-de-420-2627.webp"><img src="/assets/carton-de-420-open-20261118-1280.jpg" alt="Offener Extendio Karton mit Wattestäbchen"><span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="8" r="6"/><path d="M8 5v6M5 8h6M13 13l5 5"/></svg>Fotos vergrößern</span></a><div class="photos" role="group" aria-label="Fotos vergrößern"><a href="/assets/carton-de-420-2627.webp"><img src="/assets/carton-de-420-2627-sm.webp" alt="Offener Karton mit EXTENDIO 200er-Packungen" loading="lazy" decoding="async"></a><a href="/assets/carton-de-420-2628.webp"><img src="/assets/carton-de-420-2628-sm.webp" alt="Wattestäbchen in der geöffneten Verkaufspackung" loading="lazy" decoding="async"></a><a href="/assets/carton-de-420-2626.webp"><img src="/assets/carton-de-420-2626-sm.webp" alt="Kartonaufdruck mit 420 Packungen à 200 Stück" loading="lazy" decoding="async"></a><a href="/assets/carton-de-420-2625.webp"><img src="/assets/carton-de-420-2625-sm.webp" alt="Gestapelte Transportkartons" loading="lazy" decoding="async"></a><a href="/assets/carton-de-420-2851.webp"><img src="/assets/carton-de-420-2851-sm.webp" alt="Geschlossene EXTENDIO-Kartons von vorn" loading="lazy" decoding="async"></a><a href="/assets/carton-de-420-2852.webp"><img src="/assets/carton-de-420-2852-sm.webp" alt="Seitenansicht der Kartonreihe" loading="lazy" decoding="async"></a></div><figcaption><span>420 Packungen je Karton</span>200 Stück je Packung</figcaption>
 <a class="retail" href="/de/bambus-wattestaebchen/#retail">Zum 6er-Set mit je 200 Stück →</a></figure>
 <section class="copy">
 <p class="caps accent">Großhandel · Nur in Deutschland</p><h1>Wattestäbchen<br><i>mit Bambusstiel</i></h1>
@@ -79,6 +99,7 @@ main{padding:34px 0 25px;display:grid;grid-template-columns:1.04fr 1fr;gap:clamp
 <a class="cta row" id="mail">Verfügbarkeit und Preis anfragen <span class="arrow" aria-hidden="true">→</span></a>
 <p class="note">Unverbindliche Anfrage per E-Mail. Keine Reservierung.</p><noscript><a href="mailto:extendio.es@gmail.com">extendio.es@gmail.com</a></noscript></section></main>
 <footer class="bottom row"><span>© Extendio · Hamburg</span><nav aria-label="Rechtliches"><a href="/legal.html">Impressum</a><a href="/privacy.html">Datenschutz</a><a href="/cookies.html">Cookies</a></nav></footer></div>
+<dialog id="photoDialog" aria-label="Fotos vergrößern"><div class="x"><span>1 / 6</span><button type="button" class="closePhoto" aria-label="Schließen" autofocus>×</button></div><img alt=""><div class="row"><button type="button" class="prevPhoto" aria-label="Vorheriges Foto">←</button><p aria-live="polite"></p><button type="button" class="nextPhoto" aria-label="Nächstes Foto">→</button></div></dialog>
 <script>
 const t = {"emailTitle": "Anfrage · EXTENDIO Wattestäbchen", "greeting": "Guten Tag,", "interest": "ich interessiere mich für {qty} EXTENDIO Wattestäbchen", "post": "Versand nach {zip} (Deutschland)", "pickup": "Abholung in Hamburg", "shipAsk": "Können Sie mir die Verfügbarkeit, die Versandkosten und den Endpreis für die Lieferung nach {zip} bestätigen?", "pickAsk": "Können Sie mir die Verfügbarkeit, den Endpreis und einen Abholtermin in 22415 Hamburg bestätigen?", "gross": "inkl. MwSt.", "end": "Viele Grüße", "size": "200 Stück je Packung"};
 const id = key => document.getElementById(key);
@@ -150,4 +171,32 @@ id('shipping').onclick = () => selectDelivery(true);
 zip.oninput = () => updateInquiry();
 zip.onblur = () => updateInquiry(true);
 selectBundle(choices[0]);
+
+(()=>{
+ const modal=document.getElementById('photoDialog');
+ if(!modal.showModal)return;
+ const media=Array.from(document.querySelectorAll('#lot .photos a'));
+ let active=0,display=modal.querySelector('img');
+ const choose=n=>{
+   active=(n+media.length)%media.length;
+   display.alt=media[active].querySelector('img').alt;
+   display.src=media[active].href;
+   modal.querySelector('p').textContent=display.alt;
+   modal.querySelector('span').textContent=(active+1)+' / '+media.length;
+ };
+ const show=i=>e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+   e.preventDefault();choose(i);modal.showModal();
+ };
+ media.forEach((a,i)=>a.addEventListener('click',show(i)));
+ document.querySelector('#lot .zoom').addEventListener('click',show(0));
+ modal.querySelector('.closePhoto').onclick=()=>modal.close();
+ modal.querySelector('.prevPhoto').onclick=()=>choose(active-1);
+ modal.querySelector('.nextPhoto').onclick=()=>choose(active+1);
+ modal.onkeydown=e=>{
+   if(e.key==='ArrowRight')choose(active+1);
+   if(e.key==='ArrowLeft')choose(active-1);
+ };
+ modal.onclick=e=>{if(e.target===modal)modal.close();};
+})();
 </script></body></html>
